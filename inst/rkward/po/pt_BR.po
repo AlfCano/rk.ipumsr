@@ -1,0 +1,96 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: rk.ipumsr 0.0.1\n"
+"Report-Msgid-Bugs-To: alfonso.cano@correo.buap.mx\n"
+"POT-Creation-Date: 2026-06-11 12:00-0600\n"
+"PO-Revision-Date: 2026-06-11 12:00-0600\n"
+"Last-Translator: Alfonso Cano <alfonso.cano@correo.buap.mx>\n"
+"Language-Team: Brazilian Portuguese\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "IPUMS API Data Downloader (CPS ASEC Multi-year) and Survey Weight Tools"
+msgstr "Baixador de Dados da API IPUMS (CPS multi-anos) e Ferramentas de Ponderação"
+
+msgid "Official Statistics"
+msgstr "Estatísticas Oficiais"
+
+msgid "IPUMS"
+msgstr "IPUMS"
+
+msgid "Download IPUMS CPS"
+msgstr "Baixar IPUMS CPS"
+
+msgid "Download IPUMS CPS Data"
+msgstr "Baixar Dados IPUMS CPS"
+
+msgid "Setup & Years"
+msgstr "Configuração e Anos"
+
+msgid "Variables"
+msgstr "Variáveis"
+
+msgid "Output"
+msgstr "Saída"
+
+msgid "IPUMS API Key (leave empty if stored in .Renviron)"
+msgstr "Chave de API IPUMS (deixe em branco se armazenada em .Renviron)"
+
+msgid "Start Year"
+msgstr "Ano Inicial"
+
+msgid "End Year (Set same as Start for a single year)"
+msgstr "Ano Final (Igual ao inicial para um único ano)"
+
+msgid "Sample Type (March)"
+msgstr "Tipo de Amostra (Março)"
+
+msgid "ASEC Supplement (Includes INCWAGE, Poverty)"
+msgstr "Suplemento ASEC (Inclui INCWAGE, Pobreza)"
+
+msgid "Basic Monthly ORG (Includes EARNWT, UNION)"
+msgstr "Básico Mensal ORG (Inclui EARNWT, UNION)"
+
+msgid "Note: Requesting multiple years will automatically download harmonized, pooled data."
+msgstr "Nota: Solicitar vários anos fará o download automático de dados harmonizados e agrupados (pooled)."
+
+msgid "Base Demographics (AGE, SEX, RACE, HISPAN, STATEFIP)"
+msgstr "Demografia Base (AGE, SEX, RACE, HISPAN, STATEFIP)"
+
+msgid "Migration Data (MIGRATE1, BPL, YRIMMIG, CITIZEN)"
+msgstr "Dados de Migração (MIGRATE1, BPL, YRIMMIG, CITIZEN)"
+
+msgid "Economic/Labor Data (INCWAGE, EMPSTAT, LABFORCE, EDUC)"
+msgstr "Dados Econômicos/Trabalho (INCWAGE, EMPSTAT, LABFORCE, EDUC)"
+
+msgid "Extra Variables (Optional)"
+msgstr "Variáveis Extras (Opcional)"
+
+msgid "Variable"
+msgstr "Variável"
+
+msgid "Convert value labels to factors"
+msgstr "Converter rótulos de valor em fatores"
+
+msgid "Apply variable labels for RKWard Data Viewer"
+msgstr "Aplicar rótulos de variáveis para o Visualizador de Dados do RKWard"
+
+msgid "Save Data as (Workspace Object)"
+msgstr "Salvar Dados como (Objeto do Espaço de Trabalho)"
+
+msgid "Adjust Pooled Weights"
+msgstr "Ajustar Pesos Agrupados (Pooled)"
+
+msgid "Data.frame with Pooled Data"
+msgstr "Data.frame com Dados Agrupados"
+
+msgid "YEAR variable"
+msgstr "Variável de Ano (YEAR)"
+
+msgid "Weight variable (e.g. EARNWT, ASECWT)"
+msgstr "Variável de peso (ex. EARNWT, ASECWT)"
+
+msgid "Name for the new adjusted weight variable"
+msgstr "Nome para a nova variável de peso ajustada"

@@ -1,0 +1,32 @@
+<!DOCTYPE rkplugin >
+<document>
+	<!--
+		this code was generated using the rkwarddev package.
+	perhaps don't make changes here, but in the rkwarddev script instead!
+	-->
+	<code file="AdjustPooledWeights.js" />
+	<help file="AdjustPooledWeights.rkh" />
+	<!--
+		<dependencies>
+		</dependencies>
+	-->
+	<logic>
+		<!--
+			<convert id="!edit!" sources="!edit!" mode="equals" standard="!edit!" />
+		-->
+		<!--
+			<connect governor="!edit!.state" client="!edit!.enabled" />
+		-->
+	</logic>
+	<dialog label="Adjust Pooled Weights">
+		<row id="row_vDPDYEARWE">
+			<varselector id="v_sel" />
+			<column id="clm_vDPDYEARWE">
+				<varslot id="slot_data" label="Data.frame with Pooled Data" source="v_sel" classes="data.frame" required="true" />
+				<varslot id="slot_year" label="YEAR variable" source="v_sel" required="true" />
+				<varslot id="slot_wt" label="Weight variable (e.g. EARNWT, ASECWT)" source="v_sel" required="true" />
+				<input label="Name for the new adjusted weight variable" id="inp_new_wt" initial="WEIGHT_POOLED" />
+			</column>
+		</row>
+	</dialog>
+</document>

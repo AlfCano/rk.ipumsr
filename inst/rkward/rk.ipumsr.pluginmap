@@ -1,0 +1,113 @@
+<!DOCTYPE
+	rkpluginmap
+>
+<document
+	base_prefix=""
+	namespace="DownloadIPUMSCPS"
+	id="DownloadIPUMSCPS_rkward"
+	po_id="DownloadIPUMSCPS_rkward"
+	priority="medium"
+>
+	<!--
+		this code was generated using the rkwarddev package.
+	perhaps don't make changes here, but in the rkwarddev script instead!
+	-->
+	<dependencies
+		R_min_version="3.5.0"
+	>
+		<package
+			name="ipumsr"
+		/>
+		<package
+			name="dplyr"
+		/>
+	</dependencies>
+	<about
+		name="rk.ipumsr"
+		shortinfo="IPUMS API Data Downloader (CPS ASEC Multi-year) and Survey Weight Tools"
+		longinfo="IPUMS API Data Downloader (CPS ASEC Multi-year) and Survey Weight Tools"
+		version="0.0.1"
+		releasedate="2026-06-11"
+		url="https://github.com/AlfCano/rk.ipumsr"
+		license="GPL (&gt;= 3)"
+	>
+		<author
+			given="Alfonso"
+			family="Cano"
+			email="alfonso.cano@correo.buap.mx"
+			role="aut, cre"
+		/>
+	</about>
+	<require
+		map="rkward::menu"
+	/>
+	<require
+		map="rkward::embedded"
+	/>
+	<components>
+		<component
+			id="cmp_DwnldIPUMSCPSAdjstPldWght"
+			label="Adjust Pooled Weights"
+			type="standard"
+			file="plugins/AdjustPooledWeights.xml"
+		>
+		</component>
+		<component
+			id="cmp_DwnldIPUMSCPSDwnlIPUMSCPS"
+			label="Download IPUMS CPS"
+			type="standard"
+			file="plugins/DownloadIPUMSCPS.xml"
+		>
+		</component>
+	</components>
+	<hierarchy>
+		<menu
+			id="data"
+			label="Data"
+		>
+			<menu
+				id="OfficialStatistics"
+				label="Official Statistics"
+			>
+				<menu
+					id="IPUMS"
+					label="IPUMS"
+				>
+					<entry
+						component="cmp_DwnldIPUMSCPSAdjstPldWght"
+					/>
+				</menu>
+			</menu>
+		</menu>
+		<menu
+			id="data"
+			label="Data"
+		>
+			<menu
+				id="OfficialStatistics"
+				label="Official Statistics"
+			>
+				<menu
+					id="IPUMS"
+					label="IPUMS"
+				>
+					<entry
+						component="cmp_DwnldIPUMSCPSDwnlIPUMSCPS"
+					/>
+				</menu>
+			</menu>
+		</menu>
+	</hierarchy>
+	<!--
+		<context
+			id="x11"
+		>
+		</context>
+	-->
+	<!--
+		<context
+			id="import"
+		>
+		</context>
+	-->
+</document>

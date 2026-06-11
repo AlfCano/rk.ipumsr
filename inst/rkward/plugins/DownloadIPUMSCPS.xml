@@ -1,0 +1,56 @@
+<!DOCTYPE rkplugin >
+<document>
+	<!--
+		this code was generated using the rkwarddev package.
+	perhaps don't make changes here, but in the rkwarddev script instead!
+	-->
+	<code file="DownloadIPUMSCPS.js" />
+	<help file="DownloadIPUMSCPS.rkh" />
+	<!--
+		<dependencies>
+		</dependencies>
+	-->
+	<logic>
+		<!--
+			<convert id="!edit!" sources="!edit!" mode="equals" standard="!edit!" />
+		-->
+		<!--
+			<connect governor="!edit!.state" client="!edit!.enabled" />
+		-->
+	</logic>
+	<dialog label="Download IPUMS CPS Data">
+		<tabbook>
+			<tab label="Setup &amp; Years" id="tab_SetupYrs">
+				<column id="clm_iIPUMSAPIK">
+					<input label="IPUMS API Key (leave empty if stored in .Renviron)" id="inp_apikey" />
+					<row id="row_sSY2023200">
+						<spinbox label="Start Year" id="spin_yr_start" initial="2023" min="2000" max="2030" />
+						<spinbox label="End Year (Set same as Start for a single year)" id="spin_yr_end" initial="2023" min="2000" max="2030" />
+					</row>
+					<dropdown id="samp_type" label="Sample Type (March)">
+						<option label="ASEC Supplement (Includes INCWAGE, Poverty)" value="s" checked="true" />
+						<option label="Basic Monthly ORG (Includes EARNWT, UNION)" value="b" />
+					</dropdown>
+					<text id="txt_NtRqstng">
+						Note: Requesting multiple years will automatically download harmonized, pooled data.
+					</text>
+				</column>
+			</tab>
+			<tab label="Variables" id="tab_Variabls">
+				<column id="clm_cBDAGESEXR">
+					<checkbox id="chk_base" label="Base Demographics (AGE, SEX, RACE, HISPAN, STATEFIP)" value="TRUE" checked="true" />
+					<checkbox id="chk_mig" label="Migration Data (MIGRATE1, BPL, YRIMMIG, CITIZEN)" value="TRUE" checked="true" />
+					<checkbox id="chk_econ" label="Economic/Labor Data (INCWAGE, EMPSTAT, LABFORCE, EDUC)" value="TRUE" />
+					<matrix id="mat_vars" label="Extra Variables (Optional)" mode="string" horiz_headers="Variable" />
+				</column>
+			</tab>
+			<tab label="Output" id="tab_Output">
+				<column id="clm_cCTRUEARKW">
+					<checkbox id="chk_factors" label="Convert value labels to factors" value="TRUE" checked="true" />
+					<checkbox id="chk_varlbl" label="Apply variable labels for RKWard Data Viewer" value="TRUE" checked="true" />
+					<saveobject label="Save Data as" checkable="true" checked="true" initial="cps_asec_data" id="save_result" />
+				</column>
+			</tab>
+		</tabbook>
+	</dialog>
+</document>

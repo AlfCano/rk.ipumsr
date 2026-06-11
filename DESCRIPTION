@@ -1,0 +1,19 @@
+Package: rk.ipumsr
+Type: Package
+Title: IPUMS API Data Downloader (CPS ASEC Multi-year) and Survey
+        Weight Tools
+Version: 0.0.1
+Date: 2026-06-11
+Author: Alfonso Cano
+Maintainer: Alfonso Cano <alfonso.cano@correo.buap.mx>
+Depends: R (>= 3.5.0)
+Suggests: ipumsr, dplyr
+Enhances: rkward
+Description: IPUMS API Data Downloader (CPS ASEC Multi-year) and Survey
+        Weight Tools
+License: GPL (>= 3)
+Encoding: UTF-8
+LazyLoad: yes
+URL: https://github.com/AlfCano/rk.ipumsr
+Authors@R: person(given="Alfonso", family="Cano",
+        email="alfonso.cano@correo.buap.mx", role=c("aut", "cre"))
