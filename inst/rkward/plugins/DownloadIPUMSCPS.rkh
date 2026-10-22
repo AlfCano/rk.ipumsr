@@ -17,6 +17,8 @@
 		<caption id="tab_SetupYrs" />
 		<setting id="inp_apikey">
 		</setting>
+		<setting id="chk_api_over">
+		</setting>
 		<setting id="spin_yr_start">
 		</setting>
 		<setting id="spin_yr_end">

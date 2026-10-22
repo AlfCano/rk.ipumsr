@@ -15,13 +15,21 @@ function calculate(is_preview){
 	// the R code to be evaluated
 	
     var api = getValue('inp_apikey');
+    var ow_api = getValue('chk_api_over') === 'TRUE'; // NUEVO: Leemos la casilla de sobreescribir
     var y1 = Math.floor(getValue('spin_yr_start'));
     var y2 = Math.floor(getValue('spin_yr_end'));
     var extra_vars = getValue('mat_vars.0');
     var do_varlbl = getValue('chk_varlbl') === 'TRUE';
     var s_type = getValue('samp_type');
 
-    if (api !== '') { echo("set_ipums_api_key('" + api + "', save = TRUE)\n\n"); }
+    // NUEVO: Lógica condicional para inyectar overwrite = TRUE si la casilla está marcada
+    if (api !== '') {
+        if (ow_api) {
+            echo("set_ipums_api_key('" + api + "', save = TRUE, overwrite = TRUE)\n\n");
+        } else {
+            echo("set_ipums_api_key('" + api + "', save = TRUE)\n\n");
+        }
+    }
 
     if(y1 > y2) { var temp = y1; y1 = y2; y2 = temp; }
 
@@ -86,7 +94,6 @@ function printout(is_preview){
     echo("cat('========================================\\n')\n");
     echo("cat(' IPUMS CPS DOWNLOAD SUCCESSFUL\\n')\n");
     echo("cat('========================================\\n')\n");
-    // Solo aquí en printout es legal y correcto usar getValue para informar al usuario
     echo("cat('Data saved to workspace object: " + getValue('save_result') + "\\n')\n");
   
 	//// save result object

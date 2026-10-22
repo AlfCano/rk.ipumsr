@@ -1,6 +1,6 @@
 # rk.ipumsr
 
-![Version](https://img.shields.io/badge/Version-0.0.1-blue.svg)
+![Version](https://img.shields.io/badge/Version-0.0.2-blue.svg)
 [![License: GPL v3](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 ![RKWard](https://img.shields.io/badge/Platform-RKWard-green)
 [![R Linter](https://github.com/AlfCano/rk.ipumsr/actions/workflows/lintr.yml/badge.svg)](https://github.com/AlfCano/rk.ipumsr/actions/workflows/lintr.yml)
@@ -22,6 +22,14 @@ This package includes tools for multi-year data pooling, automatic label convers
 * **Native Metadata Integration:** Automatically converts IPUMS value labels into R factors and injects `.rk.meta` attributes so column descriptions (e.g., "Birthplace") appear natively in the RKWard Data Viewer.
 * **Pooled Weight Adjustments:** A dedicated utility to safely divide survey weights by the number of years in your pooled dataset, preventing artificial population inflation in your analysis.
 * **Multilingual:** Fully translated into English, Spanish, French, German, and Portuguese (Brazil).
+
+---
+
+## What's New in Version 0.0.2
+
+*   **Enhanced API Key Management:** Added a dedicated checkbox to explicitly overwrite an existing IPUMS API key stored in the `.Renviron` file. This makes it much easier to update or replace your credentials without leaving the RKWard GUI or manually editing system files.
+*   **Improved Credential Safety:** The plugin now safely checks before overwriting API keys, passing the `overwrite = TRUE` argument only when explicitly requested by the user.
+*   **Under-the-Hood Stability:** Fixed a bug related to plugin regeneration (the `rkwarddev` "File already exists" error) by implementing a pre-clean routine, ensuring smoother updates for developers modifying the plugin.
 
 ---
 

@@ -16,7 +16,7 @@ local({
     ),
     about = list(
       desc = "IPUMS API Data Downloader (CPS ASEC Multi-year) and Survey Weight Tools",
-      version = "0.0.1",
+      version = "0.0.2",
       date = format(Sys.Date(), "%Y-%m-%d"),
       url = "https://github.com/AlfCano/rk.ipumsr",
       license = "GPL (>= 3)"
@@ -34,11 +34,14 @@ local({
 
   api_key_1 <- rk.XML.input(label = "IPUMS API Key (leave empty if stored in .Renviron)", id.name = "inp_apikey")
 
+  # NUEVO: Casilla de verificación para sobreescribir el archivo .Renviron
+  chk_api_over <- rk.XML.cbox(label = "Overwrite existing API key in .Renviron", value="TRUE", chk=FALSE, id.name="chk_api_over")
+
   # Selección múltiple de años para facilitar el POOLING automático
   yr_start <- rk.XML.spinbox(label = "Start Year", min=2000, max=2030, initial=2023, id.name = "spin_yr_start")
   yr_end <- rk.XML.spinbox(label = "End Year (Set same as Start for a single year)", min=2000, max=2030, initial=2023, id.name = "spin_yr_end")
 
-  # NUEVO: Selector de Muestra (ASEC vs Basic Monthly)
+  # Selector de Muestra (ASEC vs Basic Monthly)
   samp_type <- rk.XML.dropdown("Sample Type (March)", id.name="samp_type", options=list(
     "ASEC Supplement (Includes INCWAGE, Poverty)"=list(val="s", chk=TRUE),
     "Basic Monthly ORG (Includes EARNWT, UNION)"=list(val="b")
@@ -53,11 +56,11 @@ local({
   chk_varlbl <- rk.XML.cbox(label = "Apply variable labels for RKWard Data Viewer", value="TRUE", chk=TRUE, id.name="chk_varlbl")
 
   # CORRECCIÓN PARA EVITAR LA DOBLE ASIGNACIÓN:
-  # Restauramos el uso correcto de saveobj
   save_res_1 <- rk.XML.saveobj(label = "Save Data as", initial="cps_asec_data", chk=TRUE, id.name="save_result")
 
    tabbook_1 <- rk.XML.tabbook(tabs = list(
-    "Setup & Years" = rk.XML.col(api_key_1, rk.XML.row(yr_start, yr_end), samp_type, rk.XML.text("Note: Requesting multiple years will automatically download harmonized, pooled data.")),
+    # Agregamos chk_api_over a la interfaz justo debajo del input de la API
+    "Setup & Years" = rk.XML.col(api_key_1, chk_api_over, rk.XML.row(yr_start, yr_end), samp_type, rk.XML.text("Note: Requesting multiple years will automatically download harmonized, pooled data.")),
     "Variables" = rk.XML.col(chk_base, chk_mig, chk_econ, var_matrix),
     "Output" = rk.XML.col(chk_factors, chk_varlbl, save_res_1)
   ))
@@ -66,13 +69,21 @@ local({
 
   js_calc_cps <- rk.paste.JS("
     var api = getValue('inp_apikey');
+    var ow_api = getValue('chk_api_over') === 'TRUE'; // NUEVO: Leemos la casilla de sobreescribir
     var y1 = Math.floor(getValue('spin_yr_start'));
     var y2 = Math.floor(getValue('spin_yr_end'));
     var extra_vars = getValue('mat_vars.0');
     var do_varlbl = getValue('chk_varlbl') === 'TRUE';
     var s_type = getValue('samp_type');
 
-    if (api !== '') { echo(\"set_ipums_api_key('\" + api + \"', save = TRUE)\\n\\n\"); }
+    // NUEVO: Lógica condicional para inyectar overwrite = TRUE si la casilla está marcada
+    if (api !== '') {
+        if (ow_api) {
+            echo(\"set_ipums_api_key('\" + api + \"', save = TRUE, overwrite = TRUE)\\n\\n\");
+        } else {
+            echo(\"set_ipums_api_key('\" + api + \"', save = TRUE)\\n\\n\");
+        }
+    }
 
     if(y1 > y2) { var temp = y1; y1 = y2; y2 = temp; }
 
@@ -134,7 +145,6 @@ local({
     echo(\"cat('========================================\\\\n')\\n\");
     echo(\"cat(' IPUMS CPS DOWNLOAD SUCCESSFUL\\\\n')\\n\");
     echo(\"cat('========================================\\\\n')\\n\");
-    // Solo aquí en printout es legal y correcto usar getValue para informar al usuario
     echo(\"cat('Data saved to workspace object: \" + getValue('save_result') + \"\\\\n')\\n\");
   ")
 
@@ -172,6 +182,10 @@ local({
   # =========================================================================================
   # 4. Final Skeleton Assembly
   # =========================================================================================
+
+  # LIMPIEZA PREVIA: Para evitar el error de "File already exists" en rkwarddev
+  unlink("rk.ipumsr", recursive = TRUE)
+
   rk.plugin.skeleton(
     about = about_info,
     path = ".",

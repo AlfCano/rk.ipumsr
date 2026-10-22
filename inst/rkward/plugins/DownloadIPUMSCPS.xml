@@ -23,6 +23,7 @@
 			<tab label="Setup &amp; Years" id="tab_SetupYrs">
 				<column id="clm_iIPUMSAPIK">
 					<input label="IPUMS API Key (leave empty if stored in .Renviron)" id="inp_apikey" />
+					<checkbox id="chk_api_over" label="Overwrite existing API key in .Renviron" value="TRUE" />
 					<row id="row_sSY2023200">
 						<spinbox label="Start Year" id="spin_yr_start" initial="2023" min="2000" max="2030" />
 						<spinbox label="End Year (Set same as Start for a single year)" id="spin_yr_end" initial="2023" min="2000" max="2030" />

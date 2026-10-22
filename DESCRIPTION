@@ -2,8 +2,8 @@ Package: rk.ipumsr
 Type: Package
 Title: IPUMS API Data Downloader (CPS ASEC Multi-year) and Survey
         Weight Tools
-Version: 0.0.1
-Date: 2026-06-11
+Version: 0.0.2
+Date: 2026-10-22
 Author: Alfonso Cano
 Maintainer: Alfonso Cano <alfonso.cano@correo.buap.mx>
 Depends: R (>= 3.5.0)
