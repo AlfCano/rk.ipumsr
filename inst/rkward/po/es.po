@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: rk.ipumsr 0.0.2\n"
+"Project-Id-Version: rk.ipumsr 0.1.0\n"
 "Report-Msgid-Bugs-To: alfonso.cano@correo.buap.mx\n"
 "POT-Creation-Date: 2026-06-11 12:00-0600\n"
 "PO-Revision-Date: 2026-06-11 12:00-0600\n"
@@ -97,4 +97,46 @@ msgstr "Nombre para la nueva variable de ponderación ajustada"
 
 msgid "Overwrite existing API key in .Renviron"
 msgstr "Sobrescribir la clave de API existente en .Renviron"
+
+# --- ACTUALIZAR (reemplazar las líneas anteriores equivalentes si existen) ---
+msgid "IPUMS API Data Downloader (CPS ASEC & USA ACS Multi-year) and Survey Weight Tools"
+msgstr "Descargador de datos vía API de IPUMS (CPS ASEC y USA ACS multianual) y herramientas de ponderadores"
+
+msgid "Weight variable (e.g. PERWT, ASECWT, EARNWT)"
+msgstr "Variable de ponderación (ej. PERWT, ASECWT, EARNWT)"
+
+# --- AGREGAR (nuevas cadenas de v0.1.0) ---
+msgid "Download IPUMS USA (ACS)"
+msgstr "Descargar IPUMS USA (ACS)"
+
+msgid "Start Year (or Single Year for 5-Yr)"
+msgstr "Año inicial (o año único para 5 años)"
+
+msgid "End Year (1-Year ACS only)"
+msgstr "Año final (solo ACS de 1 año)"
+
+msgid "ACS Sample Type"
+msgstr "Tipo de muestra ACS"
+
+msgid "ACS 1-Year Sample (usYYYYa)"
+msgstr "Muestra ACS de 1 año (usYYYYa)"
+
+msgid "ACS 5-Year Sample (usYYYYc - Uses Start Year only)"
+msgstr "Muestra ACS de 5 años (usYYYYc - Usa solo el año inicial)"
+
+msgid "Base Demographics (AGE, SEX, RACE, HISPAN, STATEFIP, MET2023)"
+msgstr "Demografía base (AGE, SEX, RACE, HISPAN, STATEFIP, MET2023)"
+
+msgid "Migration & Language (BPL, CITIZEN, YRIMMIG, YRSUSA1, SPEAKENG)"
+msgstr "Migración e idioma (BPL, CITIZEN, YRIMMIG, YRSUSA1, SPEAKENG)"
+
+msgid "Qualification & Labor (EDUC, DEGFIELD, OCC2010, EMPSTAT, UHRSWORK, WKSWORK2, INCWAGE)"
+msgstr "Calificación y empleo (EDUC, DEGFIELD, OCC2010, EMPSTAT, UHRSWORK, WKSWORK2, INCWAGE)"
+
+msgid "Extra Variables (Optional, e.g. BPLD, OCCSOC, INDNAICS, WKSWORK1)"
+msgstr "Variables adicionales (opcional, ej. BPLD, OCCSOC, INDNAICS, WKSWORK1)"
+
+msgid "Warning: Each 1-year ACS file has ~3.3M rows. Pooling multiple years requires high RAM."
+msgstr "Advertencia: Cada archivo ACS de 1 año tiene ~3.3M de filas. Combinar varios años requiere mucha memoria RAM."
+
 

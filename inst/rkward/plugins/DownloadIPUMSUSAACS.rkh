@@ -1,0 +1,56 @@
+<!DOCTYPE rkhelp >
+<document>
+	<!--
+		this code was generated using the rkwarddev package.
+	perhaps don't make changes here, but in the rkwarddev script instead!
+	-->
+	<summary>
+	</summary>
+	<usage>
+	</usage>
+	<!--
+		<section id="sct_EDITORDE" title="EDIT OR DELETE ME">
+			EDIT OR DELETE ME
+		</section>
+	-->
+	<settings>
+		<caption id="tab_SetupYrs" />
+		<setting id="usa_inp_apikey">
+		</setting>
+		<setting id="usa_chk_over">
+		</setting>
+		<setting id="usa_spin_y1">
+		</setting>
+		<setting id="usa_spin_y2">
+		</setting>
+		<setting id="usa_samp_type">
+		</setting>
+		<caption id="tab_Variabls" />
+		<setting id="usa_chk_base">
+		</setting>
+		<setting id="usa_chk_mig">
+		</setting>
+		<setting id="usa_chk_econ">
+		</setting>
+		<setting id="usa_mat_vars">
+		</setting>
+		<caption id="tab_Output" />
+		<setting id="usa_chk_factors">
+		</setting>
+		<setting id="usa_chk_varlbl">
+		</setting>
+		<setting id="usa_save_result">
+		</setting>
+	</settings>
+	<!--
+		<related>
+			<ul>
+				<li>
+					<link href="rkward://rhelp/..." />
+				</li>
+			</ul>
+		</related>
+	-->
+	<technical>
+	</technical>
+</document>

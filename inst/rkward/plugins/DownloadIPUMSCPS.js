@@ -46,8 +46,12 @@ function calculate(is_preview){
         else { echo("var_list <- c(var_list, 'EMPSTAT', 'LABFORCE', 'EDUC')\n"); }
     }
     if (extra_vars !== '') {
-      var ev = "c('" + extra_vars.split('\n').join("', '") + "')";
-      echo("var_list <- c(var_list, " + ev + ")\n");
+      var clean_ev = extra_vars.split('\n')
+        .map(function(s) { return s.trim().toUpperCase(); })
+        .filter(function(s) { return s !== ''; });
+      if (clean_ev.length > 0) {
+        echo("var_list <- c(var_list, c('" + clean_ev.join("', '") + "'))\n");
+      }
     }
 
     echo("\nvar_list <- unique(var_list)\n");

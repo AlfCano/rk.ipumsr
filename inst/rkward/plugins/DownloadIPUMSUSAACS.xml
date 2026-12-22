@@ -1,0 +1,53 @@
+<!DOCTYPE rkplugin >
+<document>
+	<!--
+		this code was generated using the rkwarddev package.
+	perhaps don't make changes here, but in the rkwarddev script instead!
+	-->
+	<code file="DownloadIPUMSUSAACS.js" />
+	<help file="DownloadIPUMSUSAACS.rkh" />
+	<!--
+		<dependencies>
+		</dependencies>
+	-->
+	<logic>
+		<convert id="conv_is_1yr" sources="usa_samp_type.string" mode="equals" standard="a" />
+		<connect governor="conv_is_1yr" client="usa_spin_y2.enabled" />
+	</logic>
+	<dialog label="Download IPUMS USA (ACS)">
+		<tabbook>
+			<tab label="Setup &amp; Years" id="tab_SetupYrs">
+				<column id="clm_iIPUMSAPIK">
+					<input label="IPUMS API Key (leave empty if stored in .Renviron)" id="usa_inp_apikey" />
+					<checkbox id="usa_chk_over" label="Overwrite existing API key in .Renviron" value="TRUE" />
+					<row id="row_sSYSY5Y120">
+						<spinbox label="Start Year (or Single Year for 5-Yr)" id="usa_spin_y1" initial="2023" min="2014" max="2030" />
+						<spinbox label="End Year (1-Year ACS only)" id="usa_spin_y2" initial="2023" min="2014" max="2030" />
+					</row>
+					<dropdown id="usa_samp_type" label="ACS Sample Type">
+						<option label="ACS 1-Year Sample (usYYYYa)" value="a" checked="true" />
+						<option label="ACS 5-Year Sample (usYYYYc - Uses Start Year only)" value="c" />
+					</dropdown>
+					<text id="txt_WE1ACS33">
+						Warning: Each 1-year ACS file has ~3.3M rows. Pooling multiple years requires high RAM.
+					</text>
+				</column>
+			</tab>
+			<tab label="Variables" id="tab_Variabls">
+				<column id="clm_cBDAGESEXR">
+					<checkbox id="usa_chk_base" label="Base Demographics (AGE, SEX, RACE, HISPAN, STATEFIP, MET2023)" value="TRUE" checked="true" />
+					<checkbox id="usa_chk_mig" label="Migration &amp; Language (BPL, CITIZEN, YRIMMIG, YRSUSA1, SPEAKENG)" value="TRUE" checked="true" />
+					<checkbox id="usa_chk_econ" label="Qualification &amp; Labor (EDUC, DEGFIELD, OCC2010, EMPSTAT, UHRSWORK, WKSWORK2, INCWAGE)" value="TRUE" checked="true" />
+					<matrix id="usa_mat_vars" label="Extra Variables (Optional, e.g. BPLD, OCCSOC, INDNAICS, WKSWORK1)" mode="string" horiz_headers="Variable" />
+				</column>
+			</tab>
+			<tab label="Output" id="tab_Output">
+				<column id="clm_cCTRUEARKW">
+					<checkbox id="usa_chk_factors" label="Convert value labels to factors" value="TRUE" checked="true" />
+					<checkbox id="usa_chk_varlbl" label="Apply variable labels for RKWard Data Viewer" value="TRUE" checked="true" />
+					<saveobject label="Save Data as" checkable="true" checked="true" initial="usa_acs_data" id="usa_save_result" />
+				</column>
+			</tab>
+		</tabbook>
+	</dialog>
+</document>

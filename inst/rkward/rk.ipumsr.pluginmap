@@ -21,13 +21,16 @@
 		<package
 			name="dplyr"
 		/>
+		<package
+			name="haven"
+		/>
 	</dependencies>
 	<about
 		name="rk.ipumsr"
-		shortinfo="IPUMS API Data Downloader (CPS ASEC Multi-year) and Survey Weight Tools"
-		longinfo="IPUMS API Data Downloader (CPS ASEC Multi-year) and Survey Weight Tools"
-		version="0.0.2"
-		releasedate="2026-10-22"
+		shortinfo="IPUMS API Data Downloader (CPS ASEC &amp; USA ACS Multi-year) and Survey Weight Tools"
+		longinfo="IPUMS API Data Downloader (CPS ASEC &amp; USA ACS Multi-year) and Survey Weight Tools"
+		version="0.1.0"
+		releasedate="2026-12-22"
 		url="https://github.com/AlfCano/rk.ipumsr"
 		license="GPL (&gt;= 3)"
 	>
@@ -53,6 +56,13 @@
 		>
 		</component>
 		<component
+			id="cmp_DwnldIPUMSCPSDIPUMSUSAACS"
+			label="Download IPUMS USA (ACS)"
+			type="standard"
+			file="plugins/DownloadIPUMSUSAACS.xml"
+		>
+		</component>
+		<component
 			id="cmp_DwnldIPUMSCPSDwnlIPUMSCPS"
 			label="Download IPUMS CPS"
 			type="standard"
@@ -75,6 +85,24 @@
 				>
 					<entry
 						component="cmp_DwnldIPUMSCPSAdjstPldWght"
+					/>
+				</menu>
+			</menu>
+		</menu>
+		<menu
+			id="data"
+			label="Data"
+		>
+			<menu
+				id="OfficialStatistics"
+				label="Official Statistics"
+			>
+				<menu
+					id="IPUMS"
+					label="IPUMS"
+				>
+					<entry
+						component="cmp_DwnldIPUMSCPSDIPUMSUSAACS"
 					/>
 				</menu>
 			</menu>

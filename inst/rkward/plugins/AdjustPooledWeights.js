@@ -17,7 +17,7 @@ function calculate(is_preview){
     var data = getValue('slot_data');
     var yr_col = getValue('slot_year.shortname');
     var wt_col = getValue('slot_wt.shortname');
-    var new_wt = getValue('inp_new_wt');
+    var new_wt = getValue('inp_new_wt').trim();
 
     echo("n_years <- length(unique(na.omit(" + data + "[['" + yr_col + "']])))\n");
     echo("cat('========================================\\n')\n");

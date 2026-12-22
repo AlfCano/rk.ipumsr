@@ -11,20 +11,15 @@
 		</dependencies>
 	-->
 	<logic>
-		<!--
-			<convert id="!edit!" sources="!edit!" mode="equals" standard="!edit!" />
-		-->
-		<!--
-			<connect governor="!edit!.state" client="!edit!.enabled" />
-		-->
+		<connect governor="slot_data.available" client="v_sel.root" />
 	</logic>
 	<dialog label="Adjust Pooled Weights">
-		<row id="row_vDPDYEARWE">
+		<row id="row_vDPDYEARWP">
 			<varselector id="v_sel" />
-			<column id="clm_vDPDYEARWE">
+			<column id="clm_vDPDYEARWP">
 				<varslot id="slot_data" label="Data.frame with Pooled Data" source="v_sel" classes="data.frame" required="true" />
 				<varslot id="slot_year" label="YEAR variable" source="v_sel" required="true" />
-				<varslot id="slot_wt" label="Weight variable (e.g. EARNWT, ASECWT)" source="v_sel" required="true" />
+				<varslot id="slot_wt" label="Weight variable (e.g. PERWT, ASECWT, EARNWT)" source="v_sel" required="true" />
 				<input label="Name for the new adjusted weight variable" id="inp_new_wt" initial="WEIGHT_POOLED" />
 			</column>
 		</row>
