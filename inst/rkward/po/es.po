@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: rk.ipumsr 0.1.0\n"
+"Project-Id-Version: rk.ipumsr 0.2.0\n"
 "Report-Msgid-Bugs-To: alfonso.cano@correo.buap.mx\n"
 "POT-Creation-Date: 2026-06-11 12:00-0600\n"
 "PO-Revision-Date: 2026-06-11 12:00-0600\n"
@@ -139,4 +139,338 @@ msgstr "Variables adicionales (opcional, ej. BPLD, OCCSOC, INDNAICS, WKSWORK1)"
 msgid "Warning: Each 1-year ACS file has ~3.3M rows. Pooling multiple years requires high RAM."
 msgstr "Advertencia: Cada archivo ACS de 1 año tiene ~3.3M de filas. Combinar varios años requiere mucha memoria RAM."
 
+# =========================================================================
+# NUEVAS CADENAS v0.2.0 (Componentes 1 al 8)
+# =========================================================================
 
+# --- Componente 1: IPUMS International ---
+msgid "Download IPUMS International"
+msgstr "Descargar IPUMS International"
+
+msgid "Setup & Samples"
+msgstr "Configuración y muestras"
+
+msgid "Sample IDs (Required, e.g. mx2020a, co2018a; see Browse IPUMS Samples)"
+msgstr "IDs de muestra (obligatorio, ej. mx2020a, co2018a; ver Explorar muestras IPUMS)"
+
+msgid "Sample ID"
+msgstr "ID de muestra"
+
+msgid "Base Demographics (YEAR, AGE, SEX)"
+msgstr "Demografía base (YEAR, AGE, SEX)"
+
+msgid "Migration (BPLCOUNTRY, CITIZEN, NATIVITY)"
+msgstr "Migración (BPLCOUNTRY, CITIZEN, NATIVITY)"
+
+msgid "Education & Labor (EDATTAIN, EMPSTAT)"
+msgstr "Educación y empleo (EDATTAIN, EMPSTAT)"
+
+msgid "Extra Variables (Optional, e.g. MARST, OCCISCO, INDGEN, URBAN)"
+msgstr "Variables adicionales (opcional, ej. MARST, OCCISCO, INDGEN, URBAN)"
+
+# --- Componente 2: IPUMS Time Use ---
+msgid "Download IPUMS Time Use"
+msgstr "Descargar IPUMS Time Use"
+
+msgid "Time Use Collection"
+msgstr "Colección de uso del tiempo"
+
+msgid "IPUMS ATUS (United States, 2003+)"
+msgstr "IPUMS ATUS (Estados Unidos, 2003+)"
+
+msgid "IPUMS AHTUS (Historical US)"
+msgstr "IPUMS AHTUS (EE. UU. histórico)"
+
+msgid "IPUMS MTUS (Multinational)"
+msgstr "IPUMS MTUS (Multinacional)"
+
+msgid "Sample IDs (Required, e.g. at2023; see Browse IPUMS Samples)"
+msgstr "IDs de muestra (obligatorio, ej. at2023; ver Explorar muestras IPUMS)"
+
+msgid "Include non-respondents (ATUS only)"
+msgstr "Incluir no respondientes (solo ATUS)"
+
+msgid "Include household members (ATUS only)"
+msgstr "Incluir miembros del hogar (solo ATUS)"
+
+msgid "Base Demographics (AGE, SEX)"
+msgstr "Demografía base (AGE, SEX)"
+
+msgid "Time Use Variables (Optional, e.g. ACT_PCARE, ACT_WORK)"
+msgstr "Variables de uso del tiempo (opcional, ej. ACT_PCARE, ACT_WORK)"
+
+msgid "Time Use Var"
+msgstr "Var. uso del tiempo"
+
+msgid "Extra Standard Variables (Optional)"
+msgstr "Variables estándar adicionales (opcional)"
+
+# --- Componente 3: IPUMS Health Surveys ---
+msgid "Download IPUMS Health Surveys"
+msgstr "Descargar IPUMS Health Surveys"
+
+msgid "Health Survey Collection"
+msgstr "Colección de encuestas de salud"
+
+msgid "IPUMS NHIS (National Health Interview Survey)"
+msgstr "IPUMS NHIS (Encuesta Nacional de Entrevistas de Salud)"
+
+msgid "IPUMS MEPS (Medical Expenditure Panel Survey)"
+msgstr "IPUMS MEPS (Encuesta del Panel de Gastos Médicos)"
+
+msgid "End Year"
+msgstr "Año final"
+
+msgid "Rectangular On (MEPS only)"
+msgstr "Rectangularizar por (solo MEPS)"
+
+msgid "Person ('P' - Default)"
+msgstr "Persona ('P' - Predeterminado)"
+
+msgid "Round ('R')"
+msgstr "Ronda ('R')"
+
+msgid "Activity ('A')"
+msgstr "Actividad ('A')"
+
+msgid "Injury ('I')"
+msgstr "Lesión ('I')"
+
+msgid "Base Demographics (YEAR, AGE, SEX)"
+msgstr "Demografía base (YEAR, AGE, SEX)"
+
+msgid "Include Person Weight (PERWEIGHT)"
+msgstr "Incluir ponderador de persona (PERWEIGHT)"
+
+msgid "Extra Variables (Optional, e.g. HEALTH, BMI, STRATA, PSU)"
+msgstr "Variables adicionales (opcional, ej. HEALTH, BMI, STRATA, PSU)"
+
+# --- Componente 4: IPUMS DHS ---
+msgid "Download IPUMS DHS"
+msgstr "Descargar IPUMS DHS"
+
+msgid "Sample IDs (Required; see Browse IPUMS Samples for DHS codes)"
+msgstr "IDs de muestra (obligatorio; ver Explorar muestras IPUMS para códigos DHS)"
+
+msgid "Base Variables (COUNTRY, YEAR, SAMPLE, AGE)"
+msgstr "Variables base (COUNTRY, YEAR, SAMPLE, AGE)"
+
+msgid "Include Women/Child Weight (PERWEIGHT)"
+msgstr "Incluir ponderador de mujer/niño (PERWEIGHT)"
+
+msgid "Include Household Weight (HHWEIGHT)"
+msgstr "Incluir ponderador de hogar (HHWEIGHT)"
+
+msgid "Extra Variables (Optional, e.g. PERWEIGHTMN, URBAN, EDUCLVL)"
+msgstr "Variables adicionales (opcional, ej. PERWEIGHTMN, URBAN, EDUCLVL)"
+
+# --- Componente 5: Browse IPUMS Samples ---
+msgid "Browse IPUMS Samples"
+msgstr "Explorar muestras IPUMS"
+
+msgid "Microdata Collection"
+msgstr "Colección de microdatos"
+
+msgid "IPUMS USA (usa)"
+msgstr "IPUMS USA (usa)"
+
+msgid "IPUMS CPS (cps)"
+msgstr "IPUMS CPS (cps)"
+
+msgid "IPUMS International (ipumsi)"
+msgstr "IPUMS International (ipumsi)"
+
+msgid "IPUMS ATUS (atus)"
+msgstr "IPUMS ATUS (atus)"
+
+msgid "IPUMS AHTUS (ahtus)"
+msgstr "IPUMS AHTUS (ahtus)"
+
+msgid "IPUMS MTUS (mtus)"
+msgstr "IPUMS MTUS (mtus)"
+
+msgid "IPUMS NHIS (nhis)"
+msgstr "IPUMS NHIS (nhis)"
+
+msgid "IPUMS MEPS (meps)"
+msgstr "IPUMS MEPS (meps)"
+
+msgid "IPUMS DHS (dhs)"
+msgstr "IPUMS DHS (dhs)"
+
+msgid "Filter text (optional, e.g. Mexico, 2023, India)"
+msgstr "Texto de filtro (opcional, ej. Mexico, 2023, India)"
+
+msgid "Save sample catalog to workspace (optional)"
+msgstr "Guardar catálogo de muestras en el espacio de trabajo (opcional)"
+
+# --- Componente 6: Download IPUMS Aggregate / GIS ---
+msgid "Download IPUMS Aggregate / GIS"
+msgstr "Descargar IPUMS Agregado / GIS"
+
+msgid "Setup"
+msgstr "Configuración"
+
+msgid "Dataset"
+msgstr "Conjunto de datos"
+
+msgid "Time Series"
+msgstr "Series de tiempo"
+
+msgid "GIS & Extents"
+msgstr "GIS y extensiones"
+
+msgid "Aggregate Collection"
+msgstr "Colección agregada"
+
+msgid "IPUMS NHGIS (US Census/ACS Tables & GIS)"
+msgstr "IPUMS NHGIS (Tablas y GIS del Censo/ACS de EE. UU.)"
+
+msgid "IPUMS IHGIS (International Census Tables)"
+msgstr "IPUMS IHGIS (Tablas censales internacionales)"
+
+msgid "Dataset Code (e.g. 2018_2022_ACS5a, 1990_STF1, KZ2009pop)"
+msgstr "Código del conjunto de datos (ej. 2018_2022_ACS5a, 1990_STF1, KZ2009pop)"
+
+msgid "Data Table Codes (e.g. B01001, NP1, KZ2009pop.AAA)"
+msgstr "Códigos de tablas de datos (ej. B01001, NP1, KZ2009pop.AAA)"
+
+msgid "Table Code"
+msgstr "Código de tabla"
+
+msgid "Geographic Levels / Tabulation Geographies (e.g. state, county, KZ2009pop.g0)"
+msgstr "Niveles geográficos / Geografías de tabulación (ej. state, county, KZ2009pop.g0)"
+
+msgid "Geog Level"
+msgstr "Nivel geog."
+
+msgid "NHGIS only (case-sensitive codes; leave empty if using Dataset only)."
+msgstr "Solo NHGIS (códigos sensibles a mayúsculas; dejar vacío si solo usa Conjunto de datos)."
+
+msgid "Time Series Table Code (NHGIS only, optional, e.g. CW5)"
+msgstr "Código de tabla de serie de tiempo (solo NHGIS, opcional, ej. CW5)"
+
+msgid "Time Series Geog Levels (NHGIS only, e.g. county, state)"
+msgstr "Niveles geográficos de serie de tiempo (solo NHGIS, ej. county, state)"
+
+msgid "Time Series Years (optional, leave empty for all years)"
+msgstr "Años de serie de tiempo (opcional, dejar vacío para todos los años)"
+
+msgid "Year"
+msgstr "Año"
+
+msgid "NHGIS only (optional shapefiles and state/FIPS extents)."
+msgstr "Solo NHGIS (shapefiles opcionales y extensiones por estado/FIPS)."
+
+msgid "Shapefile Names (NHGIS only, optional, e.g. us_county_2021_tl2021)"
+msgstr "Nombres de shapefile (solo NHGIS, opcional, ej. us_county_2021_tl2021)"
+
+msgid "Shapefile"
+msgstr "Shapefile"
+
+msgid "Geographic Extents FIPS (NHGIS only, optional, e.g. 010, 050)"
+msgstr "Extensiones geográficas FIPS (solo NHGIS, opcional, ej. 010, 050)"
+
+msgid "Extent"
+msgstr "Extensión"
+
+msgid "Data File Index inside ZIP (if extract has multiple CSVs)"
+msgstr "Índice del archivo dentro del ZIP (si el extracto tiene varios CSV)"
+
+msgid "Auto-join Shapefile to Tabular Data by GISJOIN (NHGIS, requires sf)"
+msgstr "Unir automáticamente shapefile con datos tabulares por GISJOIN (NHGIS, requiere sf)"
+
+msgid "Save Tabular Data as"
+msgstr "Guardar datos tabulares como"
+
+msgid "Save Spatial / Joined Data (sf) as (check if requesting shapefiles)"
+msgstr "Guardar datos espaciales / unidos (sf) como (marcar si solicita shapefiles)"
+
+# --- Componente 7: Browse Aggregate Metadata ---
+msgid "Browse Aggregate Metadata"
+msgstr "Explorar metadatos agregados"
+
+msgid "IPUMS NHGIS (nhgis)"
+msgstr "IPUMS NHGIS (nhgis)"
+
+msgid "IPUMS IHGIS (ihgis)"
+msgstr "IPUMS IHGIS (ihgis)"
+
+msgid "Query Mode"
+msgstr "Modo de consulta"
+
+msgid "Browse Catalog (get_metadata_catalog)"
+msgstr "Explorar catálogo (get_metadata_catalog)"
+
+msgid "Inspect Dataset Details (get_metadata)"
+msgstr "Inspeccionar detalles del conjunto (get_metadata)"
+
+msgid "Catalog Type (Catalog Mode)"
+msgstr "Tipo de catálogo (Modo catálogo)"
+
+msgid "Datasets (NHGIS & IHGIS)"
+msgstr "Conjuntos de datos (NHGIS e IHGIS)"
+
+msgid "Data Tables (NHGIS & IHGIS)"
+msgstr "Tablas de datos (NHGIS e IHGIS)"
+
+msgid "Time Series Tables (NHGIS only)"
+msgstr "Tablas de series de tiempo (solo NHGIS)"
+
+msgid "Shapefiles (NHGIS only)"
+msgstr "Shapefiles (solo NHGIS)"
+
+msgid "Tabulation Geographies (IHGIS only)"
+msgstr "Geografías de tabulación (solo IHGIS)"
+
+msgid "Dataset Code (Dataset Mode, e.g. 2018_2022_ACS5a, KZ2009pop)"
+msgstr "Código del conjunto (Modo detalle, ej. 2018_2022_ACS5a, KZ2009pop)"
+
+msgid "Filter text (optional, e.g. Population, Mexico, county)"
+msgstr "Texto de filtro (opcional, ej. Population, Mexico, county)"
+
+msgid "Save metadata table to workspace (optional)"
+msgstr "Guardar tabla de metadatos en el espacio de trabajo (opcional)"
+
+# --- Componente 8: Extract History & Re-download ---
+msgid "Extract History & Re-download"
+msgstr "Historial y redescarga de extractos"
+
+msgid "Setup & Action"
+msgstr "Configuración y acción"
+
+msgid "IPUMS Collection"
+msgstr "Colección IPUMS"
+
+msgid "Action"
+msgstr "Acción"
+
+msgid "Browse Recent Extract History"
+msgstr "Explorar historial reciente de extractos"
+
+msgid "Download / Resume Extract by Number"
+msgstr "Descargar / reanudar extracto por número"
+
+msgid "How many recent extracts to show"
+msgstr "Cuántos extractos recientes mostrar"
+
+msgid "Extract Number"
+msgstr "Número de extracto"
+
+msgid "Aggregate File Index (NHGIS/IHGIS)"
+msgstr "Índice de archivo agregado (NHGIS/IHGIS)"
+
+msgid "Automatically resubmit if expired (creates a new extract number)"
+msgstr "Reenviar automáticamente si expiró (crea un nuevo número de extracto)"
+
+msgid "Convert value labels to factors (Microdata)"
+msgstr "Convertir etiquetas de valor a factores (Microdatos)"
+
+msgid "Auto-join Shapefile by GISJOIN (NHGIS, requires sf)"
+msgstr "Unir shapefile automáticamente por GISJOIN (NHGIS, requiere sf)"
+
+msgid "Save History Table or Downloaded Data as"
+msgstr "Guardar tabla de historial o datos descargados como"
+
+msgid "Save Spatial / Joined Data (sf) as (NHGIS shapefiles only)"
+msgstr "Guardar datos espaciales / unidos (sf) como (solo shapefiles NHGIS)"

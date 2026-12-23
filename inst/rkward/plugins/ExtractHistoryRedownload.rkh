@@ -1,0 +1,55 @@
+<!DOCTYPE rkhelp >
+<document>
+	<!--
+		this code was generated using the rkwarddev package.
+	perhaps don't make changes here, but in the rkwarddev script instead!
+	-->
+	<summary>
+	</summary>
+	<usage>
+	</usage>
+	<!--
+		<section id="sct_EDITORDE" title="EDIT OR DELETE ME">
+			EDIT OR DELETE ME
+		</section>
+	-->
+	<settings>
+		<caption id="tab_SetpActn" />
+		<setting id="hist_inp_apikey">
+		</setting>
+		<setting id="hist_col">
+		</setting>
+		<setting id="hist_mode">
+		</setting>
+		<setting id="hist_spin_n">
+		</setting>
+		<setting id="hist_spin_num">
+		</setting>
+		<setting id="hist_spin_fidx">
+		</setting>
+		<setting id="hist_chk_resub">
+		</setting>
+		<caption id="tab_Output" />
+		<setting id="hist_chk_factors">
+		</setting>
+		<setting id="hist_chk_varlbl">
+		</setting>
+		<setting id="hist_chk_join">
+		</setting>
+		<setting id="hist_save_tab">
+		</setting>
+		<setting id="hist_save_shp">
+		</setting>
+	</settings>
+	<!--
+		<related>
+			<ul>
+				<li>
+					<link href="rkward://rhelp/..." />
+				</li>
+			</ul>
+		</related>
+	-->
+	<technical>
+	</technical>
+</document>

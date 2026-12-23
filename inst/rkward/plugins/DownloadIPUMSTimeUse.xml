@@ -1,0 +1,52 @@
+<!DOCTYPE rkplugin >
+<document>
+	<!--
+		this code was generated using the rkwarddev package.
+	perhaps don't make changes here, but in the rkwarddev script instead!
+	-->
+	<code file="DownloadIPUMSTimeUse.js" />
+	<help file="DownloadIPUMSTimeUse.rkh" />
+	<!--
+		<dependencies>
+		</dependencies>
+	-->
+	<logic>
+		<convert id="conv_tu_atus" sources="tu_col.string" mode="equals" standard="atus" />
+		<connect governor="conv_tu_atus" client="tu_chk_nonres.enabled" />
+		<connect governor="conv_tu_atus" client="tu_chk_hhmem.enabled" />
+	</logic>
+	<dialog label="Download IPUMS Time Use">
+		<tabbook>
+			<tab label="Setup &amp; Samples" id="tab_StpSmpls">
+				<column id="clm_iIPUMSAPIK">
+					<input label="IPUMS API Key (leave empty if stored in .Renviron)" id="tu_inp_apikey" />
+					<checkbox id="tu_chk_over" label="Overwrite existing API key in .Renviron" value="TRUE" />
+					<dropdown id="tu_col" label="Time Use Collection">
+						<option label="IPUMS ATUS (United States, 2003+)" value="atus" checked="true" />
+						<option label="IPUMS AHTUS (Historical US)" value="ahtus" />
+						<option label="IPUMS MTUS (Multinational)" value="mtus" />
+					</dropdown>
+					<matrix id="tu_mat_samps" label="Sample IDs (Required, e.g. at2023; see Browse IPUMS Samples)" mode="string" horiz_headers="Sample ID" />
+					<checkbox id="tu_chk_nonres" label="Include non-respondents (ATUS only)" value="TRUE" />
+					<checkbox id="tu_chk_hhmem" label="Include household members (ATUS only)" value="TRUE" />
+				</column>
+			</tab>
+			<tab label="Variables" id="tab_Variabls">
+				<column id="clm_cBDAGESEXT">
+					<checkbox id="tu_chk_base" label="Base Demographics (AGE, SEX)" value="TRUE" checked="true" />
+					<row id="row_mTUVOACTPC">
+						<matrix id="tu_mat_tuvars" label="Time Use Variables (Optional, e.g. ACT_PCARE, ACT_WORK)" mode="string" horiz_headers="Time Use Var" />
+						<matrix id="tu_mat_vars" label="Extra Standard Variables (Optional)" mode="string" horiz_headers="Variable" />
+					</row>
+				</column>
+			</tab>
+			<tab label="Output" id="tab_Output">
+				<column id="clm_cCTRUEARKW">
+					<checkbox id="tu_chk_factors" label="Convert value labels to factors" value="TRUE" checked="true" />
+					<checkbox id="tu_chk_varlbl" label="Apply variable labels for RKWard Data Viewer" value="TRUE" checked="true" />
+					<saveobject label="Save Data as" checkable="true" checked="true" initial="timeuse_data" id="tu_save_result" />
+				</column>
+			</tab>
+		</tabbook>
+	</dialog>
+</document>

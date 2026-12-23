@@ -1,0 +1,47 @@
+<!DOCTYPE rkplugin >
+<document>
+	<!--
+		this code was generated using the rkwarddev package.
+	perhaps don't make changes here, but in the rkwarddev script instead!
+	-->
+	<code file="DownloadIPUMSInternational.js" />
+	<help file="DownloadIPUMSInternational.rkh" />
+	<!--
+		<dependencies>
+		</dependencies>
+	-->
+	<logic>
+		<!--
+			<convert id="!edit!" sources="!edit!" mode="equals" standard="!edit!" />
+		-->
+		<!--
+			<connect governor="!edit!.state" client="!edit!.enabled" />
+		-->
+	</logic>
+	<dialog label="Download IPUMS International">
+		<tabbook>
+			<tab label="Setup &amp; Samples" id="tab_StpSmpls">
+				<column id="clm_iIPUMSAPIK">
+					<input label="IPUMS API Key (leave empty if stored in .Renviron)" id="ipumsi_inp_apikey" />
+					<checkbox id="ipumsi_chk_over" label="Overwrite existing API key in .Renviron" value="TRUE" />
+					<matrix id="ipumsi_mat_samps" label="Sample IDs (Required, e.g. mx2020a, co2018a; see Browse IPUMS Samples)" mode="string" horiz_headers="Sample ID" />
+				</column>
+			</tab>
+			<tab label="Variables" id="tab_Variabls">
+				<column id="clm_cBDYEARAGE">
+					<checkbox id="ipumsi_chk_base" label="Base Demographics (YEAR, AGE, SEX)" value="TRUE" checked="true" />
+					<checkbox id="ipumsi_chk_mig" label="Migration (BPLCOUNTRY, CITIZEN, NATIVITY)" value="TRUE" />
+					<checkbox id="ipumsi_chk_econ" label="Education &amp; Labor (EDATTAIN, EMPSTAT)" value="TRUE" />
+					<matrix id="ipumsi_mat_vars" label="Extra Variables (Optional, e.g. MARST, OCCISCO, INDGEN, URBAN)" mode="string" horiz_headers="Variable" />
+				</column>
+			</tab>
+			<tab label="Output" id="tab_Output">
+				<column id="clm_cCTRUEARKW">
+					<checkbox id="ipumsi_chk_factors" label="Convert value labels to factors" value="TRUE" checked="true" />
+					<checkbox id="ipumsi_chk_varlbl" label="Apply variable labels for RKWard Data Viewer" value="TRUE" checked="true" />
+					<saveobject label="Save Data as" checkable="true" checked="true" initial="ipumsi_data" id="ipumsi_save_result" />
+				</column>
+			</tab>
+		</tabbook>
+	</dialog>
+</document>

@@ -1,0 +1,55 @@
+<!DOCTYPE rkplugin >
+<document>
+	<!--
+		this code was generated using the rkwarddev package.
+	perhaps don't make changes here, but in the rkwarddev script instead!
+	-->
+	<code file="DownloadIPUMSHealthSurveys.js" />
+	<help file="DownloadIPUMSHealthSurveys.rkh" />
+	<!--
+		<dependencies>
+		</dependencies>
+	-->
+	<logic>
+		<convert id="conv_hlth_meps" sources="hlth_col.string" mode="equals" standard="meps" />
+		<connect governor="conv_hlth_meps" client="hlth_rect.enabled" />
+	</logic>
+	<dialog label="Download IPUMS Health Surveys">
+		<tabbook>
+			<tab label="Setup &amp; Years" id="tab_SetupYrs">
+				<column id="clm_iIPUMSAPIK">
+					<input label="IPUMS API Key (leave empty if stored in .Renviron)" id="hlth_inp_apikey" />
+					<checkbox id="hlth_chk_over" label="Overwrite existing API key in .Renviron" value="TRUE" />
+					<dropdown id="hlth_col" label="Health Survey Collection">
+						<option label="IPUMS NHIS (National Health Interview Survey)" value="nhis" checked="true" />
+						<option label="IPUMS MEPS (Medical Expenditure Panel Survey)" value="meps" />
+					</dropdown>
+					<row id="row_sSY1202319">
+						<spinbox label="Start Year" id="hlth_spin_y1" initial="2023" min="1963" max="2030" />
+						<spinbox label="End Year" id="hlth_spin_y2" initial="2023" min="1963" max="2030" />
+					</row>
+					<dropdown id="hlth_rect" label="Rectangular On (MEPS only)">
+						<option label="Person ('P' - Default)" value="P" checked="true" />
+						<option label="Round ('R')" value="R" />
+						<option label="Activity ('A')" value="A" />
+						<option label="Injury ('I')" value="I" />
+					</dropdown>
+				</column>
+			</tab>
+			<tab label="Variables" id="tab_Variabls">
+				<column id="clm_cBDYEARAGE">
+					<checkbox id="hlth_chk_base" label="Base Demographics (YEAR, AGE, SEX)" value="TRUE" checked="true" />
+					<checkbox id="hlth_chk_wt" label="Include Person Weight (PERWEIGHT)" value="TRUE" checked="true" />
+					<matrix id="hlth_mat_vars" label="Extra Variables (Optional, e.g. HEALTH, BMI, STRATA, PSU)" mode="string" horiz_headers="Variable" />
+				</column>
+			</tab>
+			<tab label="Output" id="tab_Output">
+				<column id="clm_cCTRUEARKW">
+					<checkbox id="hlth_chk_factors" label="Convert value labels to factors" value="TRUE" checked="true" />
+					<checkbox id="hlth_chk_varlbl" label="Apply variable labels for RKWard Data Viewer" value="TRUE" checked="true" />
+					<saveobject label="Save Data as" checkable="true" checked="true" initial="health_data" id="hlth_save_result" />
+				</column>
+			</tab>
+		</tabbook>
+	</dialog>
+</document>

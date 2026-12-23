@@ -1,0 +1,66 @@
+<!DOCTYPE rkplugin >
+<document>
+	<!--
+		this code was generated using the rkwarddev package.
+	perhaps don't make changes here, but in the rkwarddev script instead!
+	-->
+	<code file="ExtractHistoryRedownload.js" />
+	<help file="ExtractHistoryRedownload.rkh" />
+	<!--
+		<dependencies>
+		</dependencies>
+	-->
+	<logic>
+		<convert id="conv_hist_list" sources="hist_mode.string" mode="equals" standard="list" />
+		<convert id="conv_hist_dl" sources="hist_mode.string" mode="equals" standard="download" />
+		<connect governor="conv_hist_list" client="hist_spin_n.enabled" />
+		<connect governor="conv_hist_dl" client="hist_spin_num.enabled" />
+		<connect governor="conv_hist_dl" client="hist_spin_fidx.enabled" />
+		<connect governor="conv_hist_dl" client="hist_chk_resub.enabled" />
+		<connect governor="conv_hist_dl" client="hist_chk_factors.enabled" />
+		<connect governor="conv_hist_dl" client="hist_chk_varlbl.enabled" />
+		<connect governor="conv_hist_dl" client="hist_chk_join.enabled" />
+	</logic>
+	<dialog label="Extract History &amp; Re-download">
+		<tabbook>
+			<tab label="Setup &amp; Action" id="tab_SetpActn">
+				<column id="clm_iIPUMSAPIK">
+					<input label="IPUMS API Key (leave empty if stored in .Renviron)" id="hist_inp_apikey" />
+					<dropdown id="hist_col" label="IPUMS Collection">
+						<option label="IPUMS USA (usa)" value="usa" checked="true" />
+						<option label="IPUMS CPS (cps)" value="cps" />
+						<option label="IPUMS International (ipumsi)" value="ipumsi" />
+						<option label="IPUMS NHGIS (nhgis)" value="nhgis" />
+						<option label="IPUMS IHGIS (ihgis)" value="ihgis" />
+						<option label="IPUMS ATUS (atus)" value="atus" />
+						<option label="IPUMS AHTUS (ahtus)" value="ahtus" />
+						<option label="IPUMS MTUS (mtus)" value="mtus" />
+						<option label="IPUMS NHIS (nhis)" value="nhis" />
+						<option label="IPUMS MEPS (meps)" value="meps" />
+						<option label="IPUMS DHS (dhs)" value="dhs" />
+					</dropdown>
+					<dropdown id="hist_mode" label="Action">
+						<option label="Browse Recent Extract History" value="list" checked="true" />
+						<option label="Download / Resume Extract by Number" value="download" />
+					</dropdown>
+					<spinbox label="How many recent extracts to show" id="hist_spin_n" initial="10" min="1" max="50" />
+					<row id="row_sEN1199999">
+						<spinbox label="Extract Number" id="hist_spin_num" initial="1" min="1" max="999999" />
+						<spinbox label="Aggregate File Index (NHGIS/IHGIS)" id="hist_spin_fidx" initial="1" min="1" max="50" />
+					</row>
+					<checkbox id="hist_chk_resub" label="Automatically resubmit if expired (creates a new extract number)" value="TRUE" />
+				</column>
+			</tab>
+			<tab label="Output" id="tab_Output">
+				<column id="clm_cCMTRUEARK">
+					<checkbox id="hist_chk_factors" label="Convert value labels to factors (Microdata)" value="TRUE" checked="true" />
+					<checkbox id="hist_chk_varlbl" label="Apply variable labels for RKWard Data Viewer" value="TRUE" checked="true" />
+					<checkbox id="hist_chk_join" label="Auto-join Shapefile by GISJOIN (NHGIS, requires sf)" value="TRUE" />
+					<saveobject label="Save History Table or Downloaded Data as" checkable="true" checked="true" initial="hist_data" id="hist_save_tab" />
+					<saveobject label="Save Spatial / Joined Data (sf) as (NHGIS shapefiles only)" checkable="true" initial="hist_shp_data" id="hist_save_shp" />
+					<stretch />
+				</column>
+			</tab>
+		</tabbook>
+	</dialog>
+</document>

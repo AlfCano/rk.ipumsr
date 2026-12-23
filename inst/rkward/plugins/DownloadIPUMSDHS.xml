@@ -1,0 +1,47 @@
+<!DOCTYPE rkplugin >
+<document>
+	<!--
+		this code was generated using the rkwarddev package.
+	perhaps don't make changes here, but in the rkwarddev script instead!
+	-->
+	<code file="DownloadIPUMSDHS.js" />
+	<help file="DownloadIPUMSDHS.rkh" />
+	<!--
+		<dependencies>
+		</dependencies>
+	-->
+	<logic>
+		<!--
+			<convert id="!edit!" sources="!edit!" mode="equals" standard="!edit!" />
+		-->
+		<!--
+			<connect governor="!edit!.state" client="!edit!.enabled" />
+		-->
+	</logic>
+	<dialog label="Download IPUMS DHS">
+		<tabbook>
+			<tab label="Setup &amp; Samples" id="tab_StpSmpls">
+				<column id="clm_iIPUMSAPIK">
+					<input label="IPUMS API Key (leave empty if stored in .Renviron)" id="dhs_inp_apikey" />
+					<checkbox id="dhs_chk_over" label="Overwrite existing API key in .Renviron" value="TRUE" />
+					<matrix id="dhs_mat_samps" label="Sample IDs (Required; see Browse IPUMS Samples for DHS codes)" mode="string" horiz_headers="Sample ID" />
+				</column>
+			</tab>
+			<tab label="Variables" id="tab_Variabls">
+				<column id="clm_cBVCOUNTRY">
+					<checkbox id="dhs_chk_base" label="Base Variables (COUNTRY, YEAR, SAMPLE, AGE)" value="TRUE" checked="true" />
+					<checkbox id="dhs_chk_wtw" label="Include Women/Child Weight (PERWEIGHT)" value="TRUE" checked="true" />
+					<checkbox id="dhs_chk_wthh" label="Include Household Weight (HHWEIGHT)" value="TRUE" />
+					<matrix id="dhs_mat_vars" label="Extra Variables (Optional, e.g. PERWEIGHTMN, URBAN, EDUCLVL)" mode="string" horiz_headers="Variable" />
+				</column>
+			</tab>
+			<tab label="Output" id="tab_Output">
+				<column id="clm_cCTRUEARKW">
+					<checkbox id="dhs_chk_factors" label="Convert value labels to factors" value="TRUE" checked="true" />
+					<checkbox id="dhs_chk_varlbl" label="Apply variable labels for RKWard Data Viewer" value="TRUE" checked="true" />
+					<saveobject label="Save Data as" checkable="true" checked="true" initial="dhs_data" id="dhs_save_result" />
+				</column>
+			</tab>
+		</tabbook>
+	</dialog>
+</document>

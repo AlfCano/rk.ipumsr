@@ -29,8 +29,8 @@
 		name="rk.ipumsr"
 		shortinfo="IPUMS API Data Downloader (CPS ASEC &amp; USA ACS Multi-year) and Survey Weight Tools"
 		longinfo="IPUMS API Data Downloader (CPS ASEC &amp; USA ACS Multi-year) and Survey Weight Tools"
-		version="0.1.0"
-		releasedate="2026-12-22"
+		version="0.2.0"
+		releasedate="2026-12-23"
 		url="https://github.com/AlfCano/rk.ipumsr"
 		license="GPL (&gt;= 3)"
 	>
@@ -60,6 +60,62 @@
 			label="Download IPUMS USA (ACS)"
 			type="standard"
 			file="plugins/DownloadIPUMSUSAACS.xml"
+		>
+		</component>
+		<component
+			id="cmp_DwnldIPUMSCPSDwnldIPUMSIn"
+			label="Download IPUMS International"
+			type="standard"
+			file="plugins/DownloadIPUMSInternational.xml"
+		>
+		</component>
+		<component
+			id="cmp_DwnldIPUMSCPSDwnldIPUMSTU"
+			label="Download IPUMS Time Use"
+			type="standard"
+			file="plugins/DownloadIPUMSTimeUse.xml"
+		>
+		</component>
+		<component
+			id="cmp_DwnldIPUMSCPSDwnldIPUMSHS"
+			label="Download IPUMS Health Surveys"
+			type="standard"
+			file="plugins/DownloadIPUMSHealthSurveys.xml"
+		>
+		</component>
+		<component
+			id="cmp_DwnldIPUMSCPSDwnlIPUMSDHS"
+			label="Download IPUMS DHS"
+			type="standard"
+			file="plugins/DownloadIPUMSDHS.xml"
+		>
+		</component>
+		<component
+			id="cmp_DwnldIPUMSCPSBrwsIPUMSSmp"
+			label="Browse IPUMS Samples"
+			type="standard"
+			file="plugins/BrowseIPUMSSamples.xml"
+		>
+		</component>
+		<component
+			id="cmp_DwnldIPUMSCPSDwnIPUMSAGIS"
+			label="Download IPUMS Aggregate / GIS"
+			type="standard"
+			file="plugins/DownloadIPUMSAggregateGIS.xml"
+		>
+		</component>
+		<component
+			id="cmp_DwnldIPUMSCPSBrwsAggrgtMt"
+			label="Browse Aggregate Metadata"
+			type="standard"
+			file="plugins/BrowseAggregateMetadata.xml"
+		>
+		</component>
+		<component
+			id="cmp_DwnldIPUMSCPSExtrctHstryR"
+			label="Extract History &amp; Re-download"
+			type="standard"
+			file="plugins/ExtractHistoryRedownload.xml"
 		>
 		</component>
 		<component
@@ -103,6 +159,150 @@
 				>
 					<entry
 						component="cmp_DwnldIPUMSCPSDIPUMSUSAACS"
+					/>
+				</menu>
+			</menu>
+		</menu>
+		<menu
+			id="data"
+			label="Data"
+		>
+			<menu
+				id="OfficialStatistics"
+				label="Official Statistics"
+			>
+				<menu
+					id="IPUMS"
+					label="IPUMS"
+				>
+					<entry
+						component="cmp_DwnldIPUMSCPSDwnldIPUMSIn"
+					/>
+				</menu>
+			</menu>
+		</menu>
+		<menu
+			id="data"
+			label="Data"
+		>
+			<menu
+				id="OfficialStatistics"
+				label="Official Statistics"
+			>
+				<menu
+					id="IPUMS"
+					label="IPUMS"
+				>
+					<entry
+						component="cmp_DwnldIPUMSCPSDwnldIPUMSTU"
+					/>
+				</menu>
+			</menu>
+		</menu>
+		<menu
+			id="data"
+			label="Data"
+		>
+			<menu
+				id="OfficialStatistics"
+				label="Official Statistics"
+			>
+				<menu
+					id="IPUMS"
+					label="IPUMS"
+				>
+					<entry
+						component="cmp_DwnldIPUMSCPSDwnldIPUMSHS"
+					/>
+				</menu>
+			</menu>
+		</menu>
+		<menu
+			id="data"
+			label="Data"
+		>
+			<menu
+				id="OfficialStatistics"
+				label="Official Statistics"
+			>
+				<menu
+					id="IPUMS"
+					label="IPUMS"
+				>
+					<entry
+						component="cmp_DwnldIPUMSCPSDwnlIPUMSDHS"
+					/>
+				</menu>
+			</menu>
+		</menu>
+		<menu
+			id="data"
+			label="Data"
+		>
+			<menu
+				id="OfficialStatistics"
+				label="Official Statistics"
+			>
+				<menu
+					id="IPUMS"
+					label="IPUMS"
+				>
+					<entry
+						component="cmp_DwnldIPUMSCPSBrwsIPUMSSmp"
+					/>
+				</menu>
+			</menu>
+		</menu>
+		<menu
+			id="data"
+			label="Data"
+		>
+			<menu
+				id="OfficialStatistics"
+				label="Official Statistics"
+			>
+				<menu
+					id="IPUMS"
+					label="IPUMS"
+				>
+					<entry
+						component="cmp_DwnldIPUMSCPSDwnIPUMSAGIS"
+					/>
+				</menu>
+			</menu>
+		</menu>
+		<menu
+			id="data"
+			label="Data"
+		>
+			<menu
+				id="OfficialStatistics"
+				label="Official Statistics"
+			>
+				<menu
+					id="IPUMS"
+					label="IPUMS"
+				>
+					<entry
+						component="cmp_DwnldIPUMSCPSBrwsAggrgtMt"
+					/>
+				</menu>
+			</menu>
+		</menu>
+		<menu
+			id="data"
+			label="Data"
+		>
+			<menu
+				id="OfficialStatistics"
+				label="Official Statistics"
+			>
+				<menu
+					id="IPUMS"
+					label="IPUMS"
+				>
+					<entry
+						component="cmp_DwnldIPUMSCPSExtrctHstryR"
 					/>
 				</menu>
 			</menu>

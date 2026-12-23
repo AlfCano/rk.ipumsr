@@ -1,49 +1,56 @@
 # rk.ipumsr
 
-![Version](https://img.shields.io/badge/Version-0.1.0-blue.svg)
+![Version](https://img.shields.io/badge/Version-0.2.0-blue.svg)
 [![License: GPL v3](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 ![RKWard](https://img.shields.io/badge/Platform-RKWard-green)
 [![R Linter](https://github.com/AlfCano/rk.ipumsr/actions/workflows/lintr.yml/badge.svg)](https://github.com/AlfCano/rk.ipumsr/actions/workflows/lintr.yml)
 ![AI Gemini](https://img.shields.io/badge/AI-Gemini-4285F4?logo=googlegemini&logoColor=white)
 
-**An RKWard GUI Plugin for IPUMS API Integration and Multi-Year Survey Data Processing**
+**An RKWard GUI Plugin for Full IPUMS API Integration, Multi-Year Survey Processing, and Aggregate/GIS Data**
 
-`rk.ipumsr` provides a seamless, point-and-click graphical interface inside RKWard to automatically fetch, pool, and label survey and census microdata from **IPUMS Current Population Survey (CPS)** and **IPUMS USA (American Community Survey - ACS)** using the official `ipumsr` API. It eliminates the need to manually navigate the IPUMS website, download `.dat` files, or write complex extraction code.
+`rk.ipumsr` provides a seamless, point-and-click graphical interface inside RKWard to browse metadata, submit extracts, monitor job status, and import data across **all 11 IPUMS API-supported collections** using the official `ipumsr` package. It eliminates the need to manually navigate IPUMS web portals, download `.dat`/`.zip` files, or write boilerplate extraction code.
 
-This package includes tools for multi-year data pooling, automatic label conversion, native RKWard metadata injection, and specialized survey weight adjustments.
+This package covers microdata pooling, aggregate census tables and shapefiles (`sf`), extract history recovery, automatic label conversion, native RKWard metadata injection, and survey weight adjustments.
 
 
-> **Current Scope & Ecosystem Integration:** `rk.ipumsr` supports API-driven extracts from **IPUMS CPS** (March ASEC and Basic Monthly ORG) and **IPUMS USA** (ACS 1-Year and 5-Year samples, 2014 onward). For local DDI XML/DAT microdata files from other collections (such as IPUMS International), see the companion plugin [`rk.ddi.import`](https://github.com/AlfCano/rk.ddi.import). Both are part of the [`rk.universe`](https://alfcano.github.io/rk.universe/) teaching suite and feed directly into `rk.survey.design`, `rk.gtsummary`, and `rk.storytelling.survey`.
+> **Current Scope & Ecosystem Integration:** `rk.ipumsr` supports API-driven extracts across all **9 IPUMS microdata collections** (`usa`, `cps`, `ipumsi`, `atus`, `ahtus`, `mtus`, `nhis`, `meps`, `dhs`) and **2 aggregate/GIS collections** (`nhgis`, `ihgis`). For local DDI XML/DAT microdata files (or collections without API support such as PMA, MICS, or Higher Ed), see the companion plugin [`rk.ddi.import`](https://github.com/AlfCano/rk.ddi.import). Part of the [`rk.universe`](https://alfcano.github.io/rk.universe/) teaching suite, its outputs feed directly into `rk.survey.design`, `rk.gtsummary`, `rk.storytelling.survey`, `rk.rnaturalearth`, and `rk.map.localities`.
 
 ---
 
 ## 🌟 Key Features
 
-* **Zero-Code IPUMS Extracts (CPS & USA):** Define your variables, select your years, and let the plugin ping the IPUMS servers to download and parse the microdata directly into your RKWard workspace.
-* **Smart Sample & Weight Selection:**
-  * **IPUMS CPS:** Toggle between **March ASEC** (Poverty and Annual Income) and **Basic Monthly ORG** (Hourly Wages and Union analysis), automatically requesting `ASECWT` vs `WTFINL`.
-  * **IPUMS USA (ACS):** Toggle between **ACS 1-Year (`usYYYYa`)** and **ACS 5-Year (`usYYYYc`)**, automatically requesting `PERWT` and `HHWT`, with built-in UI guardrails that disable *End Year* for 5-year samples to prevent overlapping windows.
-* **Migration & Qualification Presets:** Dedicated ACS checkboxes for labor and migration research (`BPL`, `CITIZEN`, `YRIMMIG`, `YRSUSA1`, `SPEAKENG`, `EDUC`, `DEGFIELD`, `OCC2010`, `MET2023`, `UHRSWORK`, `WKSWORK2`, `INCWAGE`).
-* **Automated Data Pooling:** Select a Start and End year; the plugin automatically requests a harmonized, pooled dataset across multiple years (CPS or 1-Year ACS).
-* **Native Metadata Integration:** Automatically converts IPUMS value labels into R factors and injects `.rk.meta` attributes so column descriptions (e.g., "Birthplace") appear natively in the RKWard Data Viewer.
-* **Pooled Weight Adjustments (with Auto-Focus):** A dedicated utility that automatically filters columns from the selected `data.frame` and safely divides survey weights (`PERWT`, `ASECWT`, `EARNWT`) by the number of years in your pooled dataset, preventing artificial population inflation.
+* **Complete IPUMS API Coverage (11 Collections):**
+  * **Microdata (`define_extract_micro`):** Dedicated dialogs for **IPUMS CPS** (ASEC & Basic Monthly ORG), **IPUMS USA (ACS)** (1-Year & 5-Year), **IPUMS International** (`ipumsi`), **IPUMS Time Use** (`atus`, `ahtus`, `mtus` with `time_use_variables` and ATUS-only `sample_members`), **IPUMS Health Surveys** (`nhis`, `meps` with MEPS-only `rectangular_on`), and **IPUMS DHS** (`dhs`).
+  * **Aggregate & GIS (`define_extract_agg`):** Compact 5-tab interface for **IPUMS NHGIS** (Datasets, Time Series Tables, Shapefiles, Geographic Extents) and **IPUMS IHGIS** (International Census Tables), with automatic CSV/shapefile separation, `file_select` support, and optional `sf` auto-join by `GISJOIN`.
+* **Built-in Catalog & Metadata Browsers:**
+  * **Browse IPUMS Samples:** Live lookup of `get_sample_info()` across all 9 microdata collections with text filtering.
+  * **Browse Aggregate Metadata:** Inspect NHGIS/IHGIS catalogs (`datasets`, `data_tables`, `time_series_tables`, `shapefiles`, `tabulation_geographies`) or inspect tables and geographic levels for a specific dataset (`get_metadata()`).
+* **Extract History & Re-download:** View recent extracts across any collection (including extracts created on the IPUMS website), verify download availability (`72h` microdata / `14d` NHGIS), resume in-progress extracts, or automatically resubmit expired definitions.
+* **Resilient Network Polling:** All downloaders use fault-tolerant `tryCatch()` polling with `get_extract_info()` and automatic download retries to survive transient network timeouts without losing submitted extracts.
+* **Native Metadata & Pooled Weights:** Automatically converts IPUMS value labels into R factors, injects `.rk.meta` attributes for the RKWard Data Viewer, and provides an Auto-Focus **Adjust Pooled Weights** utility (`PERWT`, `ASECWT`, `EARNWT`).
 * **Multilingual:** Fully translated into English, Spanish, French, German, and Portuguese (Brazil).
 
 ---
 
+## What's New in Version 0.2.0
+
+*   **100% IPUMS API Coverage (8 New Components):**
+    *   Added microdata downloaders for **IPUMS International (`ipumsi`)**, **IPUMS Time Use (`atus`/`ahtus`/`mtus`)**, **IPUMS Health Surveys (`nhis`/`meps`)**, and **IPUMS DHS (`dhs`)** powered by a shared internal JS builder.
+    *   Added **Browse IPUMS Samples** (`get_sample_info`) to search sample IDs directly inside RKWard.
+    *   Added **Download IPUMS Aggregate / GIS** (`nhgis` & `ihgis`) with a compact 5-tab layout, case-sensitive matrix parsing, multi-CSV `file_select`, and optional `sf` auto-join by `GISJOIN`.
+    *   Added **Browse Aggregate Metadata** (`get_metadata_catalog` & `get_metadata`) to inspect tables and geographic levels before downloading.
+    *   Added **Extract History & Re-download** (`get_extract_history` & `get_extract_info`) to check past extracts, resume waiting, re-download active files, or auto-resubmit expired extracts.
+*   **Resilient Polling & Download Retries:** Replaced bare `wait_for_extract()` calls with `tryCatch()` status polling and download retries across CPS, USA, microdata, aggregate, and history components so temporary `curl` timeouts no longer abort long extracts.
+*   **Updated Translations:** Added full i18n coverage (Spanish, French, German, Portuguese-BR) for all new dialogs and options.
+
 ## What's New in Version 0.1.0
 
-*   **Added IPUMS USA (ACS) Support:** Introduced a dedicated `Download IPUMS USA (ACS)` plugin component supporting both **ACS 1-Year (`usYYYYa`)** and **ACS 5-Year (`usYYYYc`)** samples from 2014 onward.
-*   **ACS Migration, Language & Labor Presets:** Included quick-select groups featuring `SPEAKENG`, `DEGFIELD`, `YRSUSA1`, `MET2023`, `OCC2010`, `UHRSWORK`, `WKSWORK2`, and `INCWAGE`.
-*   **Smart UI Logic & Matrix Sanitization:** Added dynamic XML logic to disable *End Year* when *ACS 5-Year* is selected (preventing overlapping multi-year downloads) and sanitized the *Extra Variables* matrix in JavaScript to ignore blank rows and whitespace.
-*   **Auto-Focus Variable Selector:** Upgraded `Adjust Pooled Weights` with XML `<connect>` auto-focus so the variable selector immediately displays only columns belonging to the selected `data.frame`, alongside updated guidance for `PERWT`.
-*   **Updated Translations & Dependencies:** Expanded i18n `.po`/`.mo` translations across all five supported languages and formally added `haven` to package dependencies.
+*   **Added IPUMS USA (ACS) Support:** Introduced `Download IPUMS USA (ACS)` supporting **ACS 1-Year (`usYYYYa`)** and **ACS 5-Year (`usYYYYc`)** samples (`2014+`), with migration/language/qualification presets (`SPEAKENG`, `DEGFIELD`, `YRSUSA1`, `MET2023`, `OCC2010`, `WKSWORK2`, `INCWAGE`) and automatic *End Year* locking for 5-Year samples.
+*   **Auto-Focus Variable Selector & Matrix Sanitization:** Upgraded `Adjust Pooled Weights` with XML `<connect>` auto-focus and sanitized extra variable matrices against blank rows.
 
 ## What's New in Version 0.0.2
 
-*   **Enhanced API Key Management:** Added a dedicated checkbox to explicitly overwrite an existing IPUMS API key stored in the `.Renviron` file. This makes it much easier to update or replace your credentials without leaving the RKWard GUI or manually editing system files.
-*   **Improved Credential Safety:** The plugin now safely checks before overwriting API keys, passing the `overwrite = TRUE` argument only when explicitly requested by the user.
-*   **Under-the-Hood Stability:** Fixed a bug related to plugin regeneration (the `rkwarddev` "File already exists" error) by implementing a pre-clean routine, ensuring smoother updates for developers modifying the plugin.
+*   **Enhanced API Key Management:** Added a dedicated checkbox to overwrite an existing IPUMS API key in `.Renviron` (`overwrite = TRUE`) and improved `rkwarddev` regeneration stability.
 
 ---
 
@@ -55,8 +62,22 @@ You must have [RKWard](https://rkward.kde.org/) installed along with the followi
 install.packages(c("ipumsr", "dplyr", "haven"))
 ```
 
-**⚠️ IPUMS API Key & Collection Access Required:**
-To use this plugin, you must have a registered IPUMS account and generate an API Key. While a single API key works across IPUMS collections, make sure you have activated access for the specific collection you intend to download at [cps.ipums.org](https://cps.ipums.org/) and/or [usa.ipums.org](https://usa.ipums.org/). You can paste this key directly into the plugin interface or store it permanently in your `.Renviron` file.
+*(Optional)* For reading or auto-joining **IPUMS NHGIS shapefiles**, install `sf`:
+
+```R
+install.packages("sf")
+```
+
+**⚠️ IPUMS API Key & Per-Collection Registration Required:**
+* You need an IPUMS API Key stored in `.Renviron` or pasted into the dialog.
+* While a single IPUMS account and API Key work across all collections, **IPUMS requires one-time registration approval on each collection's website** before the API allows extracts from it (e.g., `cps.ipums.org`, `usa.ipums.org`, `international.ipums.org`, `nhgis.org`, etc.). Note that **IPUMS DHS** also requires country-level data access approval through [The DHS Program](https://dhsprogram.com/).
+
+**🌐 Network Troubleshooting (10s Timeout / IPv6):**
+If your institutional network or ISP causes `curl` to time out connecting to `api.ipums.org:443` after 10 seconds, run this in the RKWard R Console (or add it to `~/.Rprofile`) to force IPv4 and increase the connection timeout:
+
+```R
+httr::set_config(httr::config(ipresolve = 1, connecttimeout = 30))
+```
 
 ---
 
@@ -74,8 +95,6 @@ install.packages(
 
 ### Option 2: From GitHub
 
-You can install this plugin directly from GitHub using `remotes`:
-
 ```R
 # install.packages("remotes")
 remotes::install_github("AlfCano/rk.ipumsr")
@@ -86,27 +105,32 @@ Restart RKWard to load the new menu entries. If the menu does not appear automat
 
 ## 🛠️ Usage Workflow
 
-This plugin adds **three** tools to your RKWard menus, neatly categorized under the **Data** tab:
+This plugin adds **11 tools** under `Data` ➔ `Official Statistics` ➔ `IPUMS`:
 
-### 1. Download IPUMS CPS Data
-**Navigate to:** `Data` ➔ `Official Statistics` ➔ `IPUMS` ➔ `Download IPUMS CPS`
+### A. Microdata Downloaders (6 tools)
+1. **Download IPUMS CPS:** March ASEC & Basic Monthly ORG (`cpsYYYY_03s` / `cpsYYYY_03b`), multi-year pooling, automatic `ASECWT` vs `WTFINL`.
+2. **Download IPUMS USA (ACS):** 1-Year (`usYYYYa`) or 5-Year (`usYYYYc`), automatic `PERWT` & `HHWT`, migration/qualification presets. *(Each 1-year ACS file contains ~3.3M rows).*
+3. **Download IPUMS International:** Global census and labor force extracts (`ipumsi`) using sample IDs from *Browse IPUMS Samples* (e.g., `mx2020a`, `co2018a`).
+4. **Download IPUMS Time Use:** Supports `atus`, `ahtus`, and `mtus`, with `time_use_variables` matrix and ATUS-only `sample_members` options.
+5. **Download IPUMS Health Surveys:** Supports `nhis` (`ihYYYY`) and `meps` (`mpYYYY`) with MEPS-only `rectangular_on` (`P`, `R`, `A`, `I`).
+6. **Download IPUMS DHS:** Demographic and Health Surveys (`dhs`) using single-unit-of-analysis sample IDs from *Browse IPUMS Samples*.
 
-* **Setup & Years:** Paste your API key (if not globally saved), select your Start and End years, and choose whether you need the March ASEC Supplement or the Basic Monthly ORG.
-* **Variables:** Check the boxes to include Base Demographics, Migration data, or Economic indicators. You can also type specific IPUMS variable codes (e.g., `OCC`, `IND`) in the Extra Variables matrix.
-* **Output:** Choose to convert labels to factors and apply RKWard GUI metadata. Name your output object (`cps_asec_data` by default) and click Submit.
+### B. Aggregate & GIS Downloader (1 tool)
+7. **Download IPUMS Aggregate / GIS:** Supports `nhgis` (`geog_levels`, Time Series Tables, Shapefiles, Geographic Extents, optional `sf` join by `GISJOIN`) and `ihgis` (`tabulation_geographies`) in a compact 5-tab interface.
 
-### 2. Download IPUMS USA (ACS)
-**Navigate to:** `Data` ➔ `Official Statistics` ➔ `IPUMS` ➔ `Download IPUMS USA (ACS)`
+### C. Browsers, History & Weight Utilities (4 tools)
+8. **Browse IPUMS Samples:** Searches `get_sample_info()` across all 9 microdata collections with optional text filtering.
+9. **Browse Aggregate Metadata:** Queries `get_metadata_catalog()` or `get_metadata()` (tables + geographic levels) for `nhgis` and `ihgis`.
+10. **Extract History & Re-download:** Lists recent extracts (`get_extract_history()`), downloads active extracts by number, resumes queued/started runs, or automatically resubmits expired definitions.
+11. **Adjust Pooled Weights:** Auto-Focus utility that divides pooled weights (`PERWT`, `ASECWT`, `EARNWT`) by the number of distinct `YEAR` values.
 
-* **Setup & Years:** Paste your API key (if not globally saved), select `ACS 1-Year Sample (usYYYYa)` for a single year or multi-year range, or `ACS 5-Year Sample (usYYYYc)` (uses *Start Year* only). *Warning: Each 1-year ACS file contains ~3.3M rows; pooling multiple ACS years requires substantial RAM.*
-* **Variables:** Toggle presets for Base Demographics (including `MET2023`), Migration & Language (`YRSUSA1`, `SPEAKENG`), and Qualification & Labor (`DEGFIELD`, `OCC2010`, `WKSWORK2`, `INCWAGE`). Add extra variables such as `BPLD`, `OCCSOC`, `INDNAICS`, or `WKSWORK1` (for 2019+) in the matrix.
-* **Output:** Configure factor conversion and metadata injection, name your workspace object (`usa_acs_data` by default), and click Submit.
+---
 
-### 3. Adjust Pooled Weights
-**Navigate to:** `Data` ➔ `Official Statistics` ➔ `IPUMS` ➔ `Adjust Pooled Weights`
+## 🗺️ Spatial Ecosystem Integration (`rk.rnaturalearth` & `rk.map.localities`)
 
-* **Data & Variables:** Select your freshly downloaded pooled dataset (CPS or 1-Year ACS); the variable selector automatically filters to show only columns from that dataset. Identify the `YEAR` column and select the survey weight you plan to use (e.g., `PERWT`, `ASECWT`, or `EARNWT`).
-* **Output:** The plugin calculates the number of distinct years in the dataset and creates a new, annualized weight variable (e.g., `WEIGHT_POOLED`) natively in your Global Environment.
+* **Country / State Choropleths (`ACS`, `CPS`, `ipumsi`, `ihgis`, `dhs`):** Summarize your IPUMS dataset by country or state/province (`Admin 0` / `Admin 1`) and join/plot it using **`rk.rnaturalearth`** (`Download -> Process -> Plot`).
+* **Non-US Municipal / District Choropleths (`ipumsi`, `ihgis`):** Since the IPUMS API does not provide shapefiles for International or IHGIS data, download `Admin Level 2` boundaries with **`rk.map.localities`** (GeoBoundaries) and merge carefully (watching for homonymous municipality names across states).
+* **US County / Tract Choropleths (`NHGIS`):** Use `Download IPUMS Aggregate / GIS` with **Shapefile Names + Auto-join by `GISJOIN`** to get an `sf` object directly, then style it in the **Plot** module of `rk.rnaturalearth` or `rk.map.localities`.
 
 ---
 
@@ -114,29 +138,21 @@ This plugin adds **three** tools to your RKWard menus, neatly categorized under 
 
 ### Option A: Testing IPUMS CPS + Pooled Weights (2023–2025)
 1.  **Open `Data > Official Statistics > IPUMS > Download IPUMS CPS`**
-    *   *IPUMS API Key:* Paste your personal API key here (or leave blank if already stored in `.Renviron`).
-    *   *Start Year:* `2023` | *End Year:* `2025`
-    *   *Sample Type:* **March ASEC** *(1 annual sample per year)*
-    *   *Variables Tab:* Leave the default checkboxes enabled. In the "Extra Variables" matrix, type `ASECWT`.
-    *   *Output Tab:* Keep defaults and set name to `cps_data_extract`. Click **Submit**.
-    *   *Wait for the console to confirm the extract download and parsing are complete.*
-2.  **Verify Metadata in RKWard:**
-    *   Go to your Workspace panel and double-click `cps_data_extract`.
-    *   Verify that the column headers display full descriptions (e.g., "Age", "Sex") instead of just raw variable names, confirming `.rk.meta` injection worked.
-3.  **Open `Data > Official Statistics > IPUMS > Adjust Pooled Weights`**
-    *   *Data.frame:* Select `cps_data_extract` (verify the left selector auto-focuses on its columns).
-    *   *YEAR variable:* Select `YEAR`
-    *   *Weight variable:* Select `ASECWT`
-    *   *New weight variable:* Type `WEIGHT_POOLED`. Click **Submit**.
-4.  **Verify the Adjustment:**
-    *   Inspect `cps_data_extract`: you will see a new column `WEIGHT_POOLED` where every value equals exactly one-third ($1/3$) of the original `ASECWT` value.
+    *   *Start Year:* `2023` | *End Year:* `2025` | *Sample Type:* **March ASEC**
+    *   *Extra Variables:* `ASECWT` | *Save Data as:* `cps_data_extract`. Click **Submit**.
+2.  **Open `Data > Official Statistics > IPUMS > Adjust Pooled Weights`**
+    *   *Data.frame:* `cps_data_extract` | *YEAR:* `YEAR` | *Weight:* `ASECWT` | *New weight:* `WEIGHT_POOLED`.
+    *   Verify every value in `WEIGHT_POOLED` equals $1/3$ of `ASECWT`.
 
 ### Option B: Testing IPUMS USA (ACS)
 1.  **Open `Data > Official Statistics > IPUMS > Download IPUMS USA (ACS)`**
-    *   Toggle *ACS Sample Type* to **ACS 5-Year Sample (`usYYYYc`)** and confirm *End Year* disables automatically; switch back to **ACS 1-Year Sample (`usYYYYa`)**.
-    *   *Start Year:* `2023` | *End Year:* `2023`
-    *   *Variables Tab:* Keep defaults and optionally add `BPLD` and `OCCSOC` in *Extra Variables* (leaving an extra blank row tests automatic whitespace/blank sanitization).
-    *   *Output Tab:* Keep `usa_acs_data` and click **Submit**.
+    *   Toggle *ACS Sample Type* to **5-Year (`usYYYYc`)** and verify *End Year* disables automatically; switch back to **1-Year (`usYYYYa`)** (`2023`–`2023`).
+    *   Optionally add `BPLD` and `EDUCD` in *Extra Variables* and click **Submit**.
+
+### Option C: Testing Aggregate Metadata, NHGIS & History
+1.  **Open `Browse Aggregate Metadata`:** Select `nhgis`, Mode = *Inspect Dataset Details*, Dataset = `1990_STF1`. Confirm tables (`NP1`, `NP2`, ...) and geographic levels (`nation`, `state`, ...) render in Output.
+2.  **Open `Download IPUMS Aggregate / GIS`:** Set Dataset = `1990_STF1`, Table = `NP1`, Geog Level = `state`, uncheck *Save Spatial Data* (unless adding a shapefile), and click **Submit**.
+3.  **Open `Extract History & Re-download`:** Select `nhgis`, Mode = *Browse Recent Extract History* to see your extract numbered and marked `downloadable = TRUE`, then test *Download / Resume Extract by Number* with that extract number.
 
 ---
 

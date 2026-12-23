@@ -1,0 +1,52 @@
+<!DOCTYPE rkhelp >
+<document>
+	<!--
+		this code was generated using the rkwarddev package.
+	perhaps don't make changes here, but in the rkwarddev script instead!
+	-->
+	<summary>
+	</summary>
+	<usage>
+	</usage>
+	<!--
+		<section id="sct_EDITORDE" title="EDIT OR DELETE ME">
+			EDIT OR DELETE ME
+		</section>
+	-->
+	<settings>
+		<caption id="tab_StpSmpls" />
+		<setting id="ipumsi_inp_apikey">
+		</setting>
+		<setting id="ipumsi_chk_over">
+		</setting>
+		<setting id="ipumsi_mat_samps">
+		</setting>
+		<caption id="tab_Variabls" />
+		<setting id="ipumsi_chk_base">
+		</setting>
+		<setting id="ipumsi_chk_mig">
+		</setting>
+		<setting id="ipumsi_chk_econ">
+		</setting>
+		<setting id="ipumsi_mat_vars">
+		</setting>
+		<caption id="tab_Output" />
+		<setting id="ipumsi_chk_factors">
+		</setting>
+		<setting id="ipumsi_chk_varlbl">
+		</setting>
+		<setting id="ipumsi_save_result">
+		</setting>
+	</settings>
+	<!--
+		<related>
+			<ul>
+				<li>
+					<link href="rkward://rhelp/..." />
+				</li>
+			</ul>
+		</related>
+	-->
+	<technical>
+	</technical>
+</document>

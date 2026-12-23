@@ -1,0 +1,39 @@
+<!DOCTYPE rkplugin >
+<document>
+	<!--
+		this code was generated using the rkwarddev package.
+	perhaps don't make changes here, but in the rkwarddev script instead!
+	-->
+	<code file="BrowseIPUMSSamples.js" />
+	<help file="BrowseIPUMSSamples.rkh" />
+	<!--
+		<dependencies>
+		</dependencies>
+	-->
+	<logic>
+		<!--
+			<convert id="!edit!" sources="!edit!" mode="equals" standard="!edit!" />
+		-->
+		<!--
+			<connect governor="!edit!.state" client="!edit!.enabled" />
+		-->
+	</logic>
+	<dialog label="Browse IPUMS Samples">
+		<column id="clm_iIPUMSAPIK">
+			<input label="IPUMS API Key (leave empty if stored in .Renviron)" id="br_inp_apikey" />
+			<dropdown id="br_col" label="Microdata Collection">
+				<option label="IPUMS USA (usa)" value="usa" />
+				<option label="IPUMS CPS (cps)" value="cps" />
+				<option label="IPUMS International (ipumsi)" value="ipumsi" checked="true" />
+				<option label="IPUMS ATUS (atus)" value="atus" />
+				<option label="IPUMS AHTUS (ahtus)" value="ahtus" />
+				<option label="IPUMS MTUS (mtus)" value="mtus" />
+				<option label="IPUMS NHIS (nhis)" value="nhis" />
+				<option label="IPUMS MEPS (meps)" value="meps" />
+				<option label="IPUMS DHS (dhs)" value="dhs" />
+			</dropdown>
+			<input label="Filter text (optional, e.g. Mexico, 2023, India)" id="br_inp_filter" />
+			<saveobject label="Save sample catalog to workspace (optional)" checkable="true" initial="ipums_samples_df" id="br_save_result" />
+		</column>
+	</dialog>
+</document>

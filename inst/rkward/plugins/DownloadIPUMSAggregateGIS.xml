@@ -1,0 +1,80 @@
+<!DOCTYPE rkplugin >
+<document>
+	<!--
+		this code was generated using the rkwarddev package.
+	perhaps don't make changes here, but in the rkwarddev script instead!
+	-->
+	<code file="DownloadIPUMSAggregateGIS.js" />
+	<help file="DownloadIPUMSAggregateGIS.rkh" />
+	<!--
+		<dependencies>
+		</dependencies>
+	-->
+	<logic>
+		<convert id="conv_agg_nhgis" sources="agg_col.string" mode="equals" standard="nhgis" />
+		<connect governor="conv_agg_nhgis" client="agg_inp_tst.enabled" />
+		<connect governor="conv_agg_nhgis" client="agg_mat_tst_geogs.enabled" />
+		<connect governor="conv_agg_nhgis" client="agg_mat_tst_years.enabled" />
+		<connect governor="conv_agg_nhgis" client="agg_mat_shps.enabled" />
+		<connect governor="conv_agg_nhgis" client="agg_mat_extents.enabled" />
+		<connect governor="conv_agg_nhgis" client="agg_chk_join.enabled" />
+	</logic>
+	<dialog label="Download IPUMS Aggregate / GIS">
+		<tabbook>
+			<tab label="Setup" id="tab_Setup">
+				<column id="clm_iIPUMSAPIK">
+					<input label="IPUMS API Key (leave empty if stored in .Renviron)" id="agg_inp_apikey" />
+					<checkbox id="agg_chk_over" label="Overwrite existing API key in .Renviron" value="TRUE" />
+					<dropdown id="agg_col" label="Aggregate Collection">
+						<option label="IPUMS NHGIS (US Census/ACS Tables &amp; GIS)" value="nhgis" checked="true" />
+						<option label="IPUMS IHGIS (International Census Tables)" value="ihgis" />
+					</dropdown>
+					<stretch />
+				</column>
+			</tab>
+			<tab label="Dataset" id="tab_Dataset">
+				<column id="clm_iDC2018202">
+					<input label="Dataset Code (e.g. 2018_2022_ACS5a, 1990_STF1, KZ2009pop)" id="agg_inp_ds" />
+					<row id="row_mDTCB01001">
+						<matrix id="agg_mat_tables" label="Data Table Codes (e.g. B01001, NP1, KZ2009pop.AAA)" mode="string" horiz_headers="Table Code" />
+						<matrix id="agg_mat_geogs" label="Geographic Levels / Tabulation Geographies (e.g. state, county, KZ2009pop.g0)" mode="string" horiz_headers="Geog Level" />
+					</row>
+				</column>
+			</tab>
+			<tab label="Time Series" id="tab_TimeSers">
+				<column id="clm_tNHGISDNHG">
+					<text id="txt_NHGISnlD">
+						NHGIS only (case-sensitive codes; leave empty if using Dataset only).
+					</text>
+					<input label="Time Series Table Code (NHGIS only, optional, e.g. CW5)" id="agg_inp_tst" />
+					<row id="row_mTSGLNHGIS">
+						<matrix id="agg_mat_tst_geogs" label="Time Series Geog Levels (NHGIS only, e.g. county, state)" mode="string" horiz_headers="Geog Level" />
+						<matrix id="agg_mat_tst_years" label="Time Series Years (optional, leave empty for all years)" mode="string" horiz_headers="Year" />
+					</row>
+				</column>
+			</tab>
+			<tab label="GIS &amp; Extents" id="tab_GISExtnt">
+				<column id="clm_tNHGISFIPN">
+					<text id="txt_NHGISFIP">
+						NHGIS only (optional shapefiles and state/FIPS extents).
+					</text>
+					<row id="row_mSNNHGIS20">
+						<matrix id="agg_mat_shps" label="Shapefile Names (NHGIS only, optional, e.g. us_county_2021_tl2021)" mode="string" horiz_headers="Shapefile" />
+						<matrix id="agg_mat_extents" label="Geographic Extents FIPS (NHGIS only, optional, e.g. 010, 050)" mode="string" horiz_headers="Extent" />
+					</row>
+					<stretch />
+				</column>
+			</tab>
+			<tab label="Output" id="tab_Output">
+				<column id="clm_sDFIZIPCSV">
+					<spinbox label="Data File Index inside ZIP (if extract has multiple CSVs)" id="agg_spin_fidx" initial="1" min="1" max="50" />
+					<checkbox id="agg_chk_varlbl" label="Apply variable labels for RKWard Data Viewer" value="TRUE" checked="true" />
+					<checkbox id="agg_chk_join" label="Auto-join Shapefile to Tabular Data by GISJOIN (NHGIS, requires sf)" value="TRUE" />
+					<saveobject label="Save Tabular Data as" checkable="true" checked="true" initial="agg_tab_data" id="agg_save_tab" />
+					<saveobject label="Save Spatial / Joined Data (sf) as (check if requesting shapefiles)" checkable="true" initial="agg_shp_data" id="agg_save_shp" />
+					<stretch />
+				</column>
+			</tab>
+		</tabbook>
+	</dialog>
+</document>

@@ -1,0 +1,42 @@
+<!DOCTYPE rkplugin >
+<document>
+	<!--
+		this code was generated using the rkwarddev package.
+	perhaps don't make changes here, but in the rkwarddev script instead!
+	-->
+	<code file="BrowseAggregateMetadata.js" />
+	<help file="BrowseAggregateMetadata.rkh" />
+	<!--
+		<dependencies>
+		</dependencies>
+	-->
+	<logic>
+		<convert id="conv_agbr_cat" sources="agbr_mode.string" mode="equals" standard="catalog" />
+		<convert id="conv_agbr_ds" sources="agbr_mode.string" mode="equals" standard="dataset" />
+		<connect governor="conv_agbr_cat" client="agbr_type.enabled" />
+		<connect governor="conv_agbr_ds" client="agbr_inp_ds.enabled" />
+	</logic>
+	<dialog label="Browse Aggregate Metadata">
+		<column id="clm_iIPUMSAPIK">
+			<input label="IPUMS API Key (leave empty if stored in .Renviron)" id="agbr_inp_apikey" />
+			<dropdown id="agbr_col" label="Aggregate Collection">
+				<option label="IPUMS NHGIS (nhgis)" value="nhgis" checked="true" />
+				<option label="IPUMS IHGIS (ihgis)" value="ihgis" />
+			</dropdown>
+			<dropdown id="agbr_mode" label="Query Mode">
+				<option label="Browse Catalog (get_metadata_catalog)" value="catalog" checked="true" />
+				<option label="Inspect Dataset Details (get_metadata)" value="dataset" />
+			</dropdown>
+			<dropdown id="agbr_type" label="Catalog Type (Catalog Mode)">
+				<option label="Datasets (NHGIS &amp; IHGIS)" value="datasets" checked="true" />
+				<option label="Data Tables (NHGIS &amp; IHGIS)" value="data_tables" />
+				<option label="Time Series Tables (NHGIS only)" value="time_series_tables" />
+				<option label="Shapefiles (NHGIS only)" value="shapefiles" />
+				<option label="Tabulation Geographies (IHGIS only)" value="tabulation_geographies" />
+			</dropdown>
+			<input label="Dataset Code (Dataset Mode, e.g. 2018_2022_ACS5a, KZ2009pop)" id="agbr_inp_ds" />
+			<input label="Filter text (optional, e.g. Population, Mexico, county)" id="agbr_inp_filter" />
+			<saveobject label="Save metadata table to workspace (optional)" checkable="true" initial="ipums_agg_meta" id="agbr_save_result" />
+		</column>
+	</dialog>
+</document>

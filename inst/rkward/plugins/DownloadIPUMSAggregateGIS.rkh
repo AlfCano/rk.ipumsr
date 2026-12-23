@@ -1,0 +1,66 @@
+<!DOCTYPE rkhelp >
+<document>
+	<!--
+		this code was generated using the rkwarddev package.
+	perhaps don't make changes here, but in the rkwarddev script instead!
+	-->
+	<summary>
+	</summary>
+	<usage>
+	</usage>
+	<!--
+		<section id="sct_EDITORDE" title="EDIT OR DELETE ME">
+			EDIT OR DELETE ME
+		</section>
+	-->
+	<settings>
+		<caption id="tab_Setup" />
+		<setting id="agg_inp_apikey">
+		</setting>
+		<setting id="agg_chk_over">
+		</setting>
+		<setting id="agg_col">
+		</setting>
+		<caption id="tab_Dataset" />
+		<setting id="agg_inp_ds">
+		</setting>
+		<setting id="agg_mat_tables">
+		</setting>
+		<setting id="agg_mat_geogs">
+		</setting>
+		<caption id="tab_TimeSers" />
+		<setting id="agg_inp_tst">
+		</setting>
+		<setting id="agg_mat_tst_geogs">
+		</setting>
+		<setting id="agg_mat_tst_years">
+		</setting>
+		<caption id="tab_GISExtnt" />
+		<setting id="agg_mat_shps">
+		</setting>
+		<setting id="agg_mat_extents">
+		</setting>
+		<caption id="tab_Output" />
+		<setting id="agg_spin_fidx">
+		</setting>
+		<setting id="agg_chk_varlbl">
+		</setting>
+		<setting id="agg_chk_join">
+		</setting>
+		<setting id="agg_save_tab">
+		</setting>
+		<setting id="agg_save_shp">
+		</setting>
+	</settings>
+	<!--
+		<related>
+			<ul>
+				<li>
+					<link href="rkward://rhelp/..." />
+				</li>
+			</ul>
+		</related>
+	-->
+	<technical>
+	</technical>
+</document>

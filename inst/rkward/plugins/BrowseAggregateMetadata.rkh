@@ -1,0 +1,43 @@
+<!DOCTYPE rkhelp >
+<document>
+	<!--
+		this code was generated using the rkwarddev package.
+	perhaps don't make changes here, but in the rkwarddev script instead!
+	-->
+	<summary>
+	</summary>
+	<usage>
+	</usage>
+	<!--
+		<section id="sct_EDITORDE" title="EDIT OR DELETE ME">
+			EDIT OR DELETE ME
+		</section>
+	-->
+	<settings>
+		<setting id="agbr_inp_apikey">
+		</setting>
+		<setting id="agbr_col">
+		</setting>
+		<setting id="agbr_mode">
+		</setting>
+		<setting id="agbr_type">
+		</setting>
+		<setting id="agbr_inp_ds">
+		</setting>
+		<setting id="agbr_inp_filter">
+		</setting>
+		<setting id="agbr_save_result">
+		</setting>
+	</settings>
+	<!--
+		<related>
+			<ul>
+				<li>
+					<link href="rkward://rhelp/..." />
+				</li>
+			</ul>
+		</related>
+	-->
+	<technical>
+	</technical>
+</document>

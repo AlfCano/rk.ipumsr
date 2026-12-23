@@ -68,7 +68,32 @@ function calculate(is_preview){
     echo(")\n\n");
 
     echo("cat('Submitting extract to IPUMS USA... This may take several minutes.\\n')\n");
-    echo("usa_acs_data <- read_ipums_micro(download_extract(wait_for_extract(submit_extract(usa_extract))))\n\n");
+
+    echo("sub_ext <- ipumsr::submit_extract(usa_extract)\n");
+    echo("cat('Submitted extract number:', sub_ext$number, '\\n')\n");
+    echo("flush.console()\n");
+    echo("wait_sec <- 5\n");
+    echo("repeat {\n");
+    echo("  Sys.sleep(wait_sec)\n");
+    echo("  chk <- tryCatch(ipumsr::get_extract_info(sub_ext), error = function(e) {\n");
+    echo("    cat('Transient network error while checking status, retrying...\\n')\n");
+    echo("    flush.console()\n");
+    echo("    NULL\n");
+    echo("  })\n");
+    echo("  if (!is.null(chk)) {\n");
+    echo("    cat('Extract status:', chk$status, '\\n')\n");
+    echo("    flush.console()\n");
+    echo("    if (chk$status == 'completed' && length(chk$download_links) > 0) break\n");
+    echo("    if (chk$status %in% c('failed', 'canceled', 'cancelled')) stop('IPUMS extract ', chk$status)\n");
+    echo("  }\n");
+    echo("  wait_sec <- min(wait_sec + 10, 60)\n");
+    echo("}\n");
+    echo("dl_file <- tryCatch(ipumsr::download_extract(chk), error = function(e) {\n");
+    echo("  cat('Download interrupted, retrying in 5 seconds...\\n')\n");
+    echo("  Sys.sleep(5)\n");
+    echo("  ipumsr::download_extract(chk)\n");
+    echo("})\n");
+    echo("usa_acs_data <- ipumsr::read_ipums_micro(dl_file)\n\n");
 
     if (getValue('usa_chk_factors') === 'TRUE') {
       echo("usa_acs_data <- usa_acs_data %>% dplyr::mutate(dplyr::across(where(haven::is.labelled), ipumsr::as_factor))\n\n");
